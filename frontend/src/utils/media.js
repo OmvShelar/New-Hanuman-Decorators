@@ -15,6 +15,9 @@ export function resolveMediaUrl(url, width = null) {
     }
     return url;
   }
+  if (url.startsWith('/uploads/seed/')) {
+    return url;
+  }
   if (url.startsWith('/uploads')) {
     return `${MEDIA_BASE}${url}`;
   }

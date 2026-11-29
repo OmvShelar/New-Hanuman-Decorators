@@ -45,6 +45,9 @@ export default function HomePage() {
       .then((res) => {
         if (active) setData(res);
       })
+      .catch(() => {
+        if (active) setData(null);
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
