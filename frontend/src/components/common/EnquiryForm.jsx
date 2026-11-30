@@ -34,7 +34,11 @@ const EVENT_TYPES = [
   'Custom Theme Decoration',
 ];
 
-export default function EnquiryForm({ sourcePage = 'website', defaultEventType = '' }) {
+export default function EnquiryForm({
+  sourcePage = 'website',
+  defaultEventType = '',
+  glass = false,
+}) {
   const { settings } = useSite();
   const { showToast } = useToast();
   const [submitted, setSubmitted] = useState(false);
@@ -67,7 +71,11 @@ export default function EnquiryForm({ sourcePage = 'website', defaultEventType =
 
   if (submitted) {
     return (
-      <div className="bg-[#FDFBF7] border border-[#C5A15B] p-8 sm:p-10 text-center space-y-4">
+      <div
+        className={`${
+          glass ? 'glass-ivory rounded-2xl' : 'bg-[#FDFBF7] border border-[#C5A15B]'
+        } p-8 sm:p-10 text-center space-y-4`}
+      >
         <CheckCircle2 className="w-12 h-12 text-[#4A1026] mx-auto" />
         <h3 className="font-display text-3xl text-[#4A1026]">Consultation Request Received</h3>
         <p className="text-sm text-[#171514]/80 max-w-md mx-auto leading-relaxed">
@@ -96,14 +104,17 @@ export default function EnquiryForm({ sourcePage = 'website', defaultEventType =
     );
   }
 
-  const inputClass =
-    'w-full bg-[#F8F5EF] border border-[#E8D7B5] px-4 py-3 text-sm text-[#171514] placeholder:text-[#171514]/45 focus:outline-none focus:border-[#4A1026] transition-colors';
+  const inputClass = glass
+    ? 'w-full bg-white/55 backdrop-blur-md border border-[#C5A15B]/45 rounded-xl px-4 py-3 text-sm text-[#171514] placeholder:text-[#171514]/45 focus:outline-none focus:border-[#4A1026] focus:bg-white/80 transition-all'
+    : 'w-full bg-[#F8F5EF] border border-[#E8D7B5] px-4 py-3 text-sm text-[#171514] placeholder:text-[#171514]/45 focus:outline-none focus:border-[#4A1026] transition-colors';
   const labelClass = 'block text-[11px] uppercase tracking-[0.18em] font-semibold text-[#4A1026] mb-1.5';
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-[#FDFBF7] border border-[#E8D7B5] p-6 sm:p-10 shadow-editorial space-y-5"
+      className={`${
+        glass ? 'glass-ivory rounded-2xl' : 'bg-[#FDFBF7] border border-[#E8D7B5] shadow-editorial'
+      } p-6 sm:p-10 space-y-5`}
       noValidate
     >
       {serverError && (

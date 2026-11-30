@@ -242,3 +242,124 @@ export function AnimatedCounter({ target = 0, suffix = '+', isPlaceholder = fals
     </span>
   );
 }
+
+/**
+ * Smooth cinematic scale-settle + vertical drift on scroll for hero & portrait images.
+ */
+export function ScaleParallaxImage({ children, className = '', startScale = 1.12, yShift = 20 }) {
+  const wrapRef = useRef(null);
+  const innerRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !wrapRef.current || !innerRef.current) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        innerRef.current,
+        { scale: startScale, y: -yShift },
+        {
+          scale: 1,
+          y: yShift,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    }, wrapRef);
+    return () => ctx.revert();
+  }, [startScale, yShift]);
+
+  return (
+    <div ref={wrapRef} className={`overflow-hidden ${className}`}>
+      <div ref={innerRef} className="w-full h-full will-change-transform">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Subtle 3D tilt-and-settle reveal driven by ScrollTrigger for editorial portraits & glass cards.
+ */
+export function ScrollTiltCard({
+  children,
+  className = '',
+  initialRotate = -3,
+  initialY = 44,
+  delay = 0,
+}) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !ref.current) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ref.current,
+        { opacity: 0, y: initialY, rotateZ: initialRotate, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          rotateZ: 0,
+          scale: 1,
+          duration: 1,
+          delay,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: ref.current,
+            start: 'top 86%',
+            once: true,
+          },
+        }
+      );
+    }, ref);
+    return () => ctx.revert();
+  }, [initialRotate, initialY, delay]);
+
+  return (
+    <div ref={ref} className={`will-change-transform ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Staggers all direct or nested `.stagger-item` children on scroll.
+ */
+export function StaggerRevealGrid({ children, className = '', stagger = 0.08 }) {
+  const gridRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !gridRef.current) return undefined;
+    const ctx = gsap.context(() => {
+      const items = gridRef.current.querySelectorAll('.stagger-item');
+      if (!items.length) return;
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: 34, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.85,
+          stagger,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    }, gridRef);
+    return () => ctx.revert();
+  }, [stagger]);
+
+  return (
+    <div ref={gridRef} className={className}>
+      {children}
+    </div>
+  );
+}

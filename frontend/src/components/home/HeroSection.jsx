@@ -1,23 +1,91 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade, Pagination } from 'swiper/modules';
-import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight, ChevronDown, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/pagination';
 import { resolveMediaUrl } from '../../utils/media';
 
-export default function HeroSection({ content }) {
+gsap.registerPlugin(ScrollTrigger);
+
+const DEFAULT_HERO_SLIDES = [
+  {
+    url: '/uploads/seed/hero-royal-mandap.jpg',
+    mediaType: 'image',
+    caption: 'Royal Carved Gold Mandap & Velvet Drapery',
+  },
+  {
+    url: '/uploads/seed/reception-stage-gold.jpg',
+    mediaType: 'image',
+    caption: 'Grand Champagne & Burgundy Reception Arch',
+  },
+  {
+    url: '/uploads/seed/chandelier-lighting-aisle.jpg',
+    mediaType: 'image',
+    caption: 'Twilight Crystal Chandelier Dining Aisle',
+  },
+  {
+    url: '/uploads/seed/jaimala-lotus-stage.jpg',
+    mediaType: 'image',
+    caption: 'Luminous Lotus Jaimala Stage Architecture',
+  },
+];
+
+export default function HeroSection({ content, extraPortraits = [] }) {
+  const sectionRef = useRef(null);
+  const portraitWrapRef = useRef(null);
+  const secondaryPortraitRef = useRef(null);
+  const swiperRef = useRef(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+
   const slides = content?.heroSlides?.length
     ? [...content.heroSlides].sort((a, b) => (a.order || 0) - (b.order || 0))
-    : [
-        {
-          url: '/uploads/seed/hero-royal-mandap.jpg',
-          mediaType: 'image',
-          caption: 'Royal Mandap & Luxury Floral Architecture',
+    : DEFAULT_HERO_SLIDES;
+
+  const activeSlide = slides[activeIdx] || slides[0];
+  const secondaryImage =
+    extraPortraits.find((img) => img.url && img.url !== activeSlide?.url)?.url ||
+    slides[(activeIdx + 1) % slides.length]?.url ||
+    '/uploads/seed/floral-entrance-arch.jpg';
+
+  useEffect(() => {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    if (reduced || !sectionRef.current || !portraitWrapRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.to(portraitWrapRef.current, {
+        y: -36,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
         },
-      ];
+      });
+
+      if (secondaryPortraitRef.current) {
+        gsap.to(secondaryPortraitRef.current, {
+          y: -64,
+          rotateZ: 2,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const scrollToNext = () => {
     const el = document.getElementById('after-hero');
@@ -25,7 +93,10 @@ export default function HeroSection({ content }) {
   };
 
   return (
-    <section className="relative h-[94vh] min-h-[640px] max-h-[1040px] w-full overflow-hidden bg-[#2A0815]">
+    <section
+      ref={sectionRef}
+      className="relative min-h-[96vh] lg:h-[98vh] lg:min-h-[700px] lg:max-h-[1060px] w-full overflow-hidden bg-[#2A0815] flex items-center"
+    >
       {/* Background Rotating Slider (Images & Videos) */}
       <Swiper
         modules={[Autoplay, EffectFade, Pagination]}
@@ -34,7 +105,11 @@ export default function HeroSection({ content }) {
         autoplay={{ delay: 5500, disableOnInteraction: false }}
         loop={slides.length > 1}
         pagination={{ clickable: true }}
-        className="h-full w-full hero-swiper"
+        onSwiper={(sw) => {
+          swiperRef.current = sw;
+        }}
+        onSlideChange={(sw) => setActiveIdx(sw.realIndex)}
+        className="absolute inset-0 h-full w-full hero-swiper"
       >
         {slides.map((slide, idx) => (
           <SwiperSlide key={slide._id || idx} className="relative h-full w-full overflow-hidden">
@@ -54,30 +129,34 @@ export default function HeroSection({ content }) {
                 className="h-full w-full object-cover animate-ken-burns"
               />
             )}
-            {/* Sophisticated dark editorial gradient overlay so ivory & gold text pops crisply */}
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(23,21,20,0.62) 0%, rgba(42,8,21,0.45) 45%, rgba(23,21,20,0.78) 100%)',
+                  'linear-gradient(125deg, rgba(23,21,20,0.82) 0%, rgba(47,8,23,0.62) 48%, rgba(23,21,20,0.78) 100%)',
               }}
             />
           </SwiperSlide>
         ))}
       </Swiper>
 
+      {/* Ambient Warm Bokeh Accents */}
+      <div className="pointer-events-none absolute top-24 right-1/4 w-96 h-96 rounded-full bg-[#C5A15B]/15 blur-[130px] z-[5]" />
+      <div className="pointer-events-none absolute bottom-12 left-10 w-72 h-72 rounded-full bg-[#681C35]/35 blur-[120px] z-[5]" />
+
       {/* Hero Foreground Content */}
-      <div className="absolute inset-0 z-10 flex items-center pointer-events-none">
-        <div className="editorial-container w-full pt-16">
-          <div className="max-w-3xl pointer-events-auto">
+      <div className="relative z-10 w-full pt-28 pb-20 lg:py-24">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="inline-flex items-center gap-3 mb-5"
+              className="glass-pill inline-flex items-center gap-3 px-4 py-2 rounded-full mb-6"
             >
-              <span className="w-8 h-[1px] bg-[#C5A15B]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#E8D7B5] font-medium">
+              <Sparkles className="w-3.5 h-3.5 text-[#C5A15B]" />
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-[#E8D7B5] font-medium">
                 {content?.heroEyebrow || 'NEW HANUMAN DECORATORS  •  न्यू हनुमान डेकोरेटर्स'}
               </span>
             </motion.div>
@@ -85,8 +164,8 @@ export default function HeroSection({ content }) {
             <motion.h1
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium text-[#F8F5EF] leading-[1.06] tracking-tight"
+              transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-4xl sm:text-6xl xl:text-[4.35rem] font-medium text-[#F8F5EF] leading-[1.05] tracking-tight"
             >
               {content?.heroHeadline || 'Where Celebrations Become Extraordinary.'}
             </motion.h1>
@@ -94,7 +173,7 @@ export default function HeroSection({ content }) {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.45 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
               className="mt-5 sm:mt-6 text-sm sm:text-lg text-[#E8D7B5]/90 max-w-xl leading-relaxed font-light"
             >
               {content?.heroSubheadline ||
@@ -104,12 +183,12 @@ export default function HeroSection({ content }) {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.8, delay: 0.55 }}
+              className="mt-8 flex flex-wrap items-center gap-4"
             >
               <Link
                 to={content?.heroPrimaryCtaLink || '/projects'}
-                className="inline-flex items-center gap-2.5 bg-[#C5A15B] text-[#171514] px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#E8D7B5] transition-all duration-300 shadow-gold"
+                className="inline-flex items-center gap-2.5 bg-[#C5A15B] text-[#171514] px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#E8D7B5] transition-all duration-300 shadow-gold"
               >
                 <span>{content?.heroPrimaryCtaText || 'Explore Our Work'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -117,28 +196,166 @@ export default function HeroSection({ content }) {
 
               <a
                 href={content?.heroSecondaryCtaLink || '#enquiry'}
-                className="inline-flex items-center gap-2.5 border border-[#E8D7B5]/70 bg-[#4A1026]/55 backdrop-blur-sm text-[#F8F5EF] px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-medium hover:bg-[#4A1026] hover:border-[#C5A15B] transition-all duration-300"
+                className="glass-pill inline-flex items-center gap-2.5 text-[#F8F5EF] px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.22em] font-medium hover:bg-[#4A1026]/80 hover:border-[#C5A15B] transition-all duration-300"
               >
                 <span>{content?.heroSecondaryCtaText || 'Plan Your Event'}</span>
               </a>
             </motion.div>
+
+            {/* Glassmorphism Interactive Hero Slide Switcher */}
+            {slides.length > 1 && (
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.7 }}
+                className="mt-9 inline-flex flex-wrap items-center gap-3 glass-burgundy px-4 py-3 rounded-2xl max-w-full"
+              >
+                <div className="flex items-center gap-2">
+                  {slides.map((slide, idx) => (
+                    <button
+                      key={slide._id || idx}
+                      type="button"
+                      onClick={() => swiperRef.current?.slideToLoop(idx)}
+                      aria-label={`View slide ${idx + 1}: ${slide.caption || ''}`}
+                      className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border transition-all duration-300 ${
+                        activeIdx === idx
+                          ? 'border-[#C5A15B] scale-105 shadow-gold ring-2 ring-[#C5A15B]/40'
+                          : 'border-white/20 opacity-60 hover:opacity-100'
+                      }`}
+                    >
+                      {slide.mediaType === 'video' ? (
+                        <video
+                          src={resolveMediaUrl(slide.url)}
+                          muted
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={resolveMediaUrl(slide.url)}
+                          alt={slide.caption || 'Slide thumbnail'}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="hidden sm:block pl-2 border-l border-[#E8D7B5]/20 max-w-[210px]">
+                  <p className="text-[9px] uppercase tracking-[0.22em] text-[#C5A15B]">
+                    Featured Showcase
+                  </p>
+                  <p className="text-xs text-[#F8F5EF]/90 line-clamp-1 font-medium">
+                    {activeSlide?.caption || 'Signature Celebration Decor'}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1.5 pl-1">
+                  <button
+                    type="button"
+                    onClick={() => swiperRef.current?.slidePrev()}
+                    aria-label="Previous hero slide"
+                    className="w-8 h-8 rounded-full border border-[#E8D7B5]/30 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => swiperRef.current?.slideNext()}
+                    aria-label="Next hero slide"
+                    className="w-8 h-8 rounded-full border border-[#E8D7B5]/30 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </div>
+
+          {/* Right Column: Perfect Layered Glassmorphism Portrait */}
+          <div className="hidden lg:block lg:col-span-5 relative">
+            <div ref={portraitWrapRef} className="relative mx-auto max-w-[400px] xl:max-w-[430px]">
+              {/* Outer Gold Ornamental Halo */}
+              <div className="absolute -inset-3 rounded-t-[200px] rounded-b-3xl border border-[#C5A15B]/40 pointer-events-none" />
+
+              {/* Frosted Glass Master Portrait Frame */}
+              <div className="glass-burgundy p-3 rounded-t-[190px] rounded-b-3xl relative">
+                <div className="relative aspect-[3/4] rounded-t-[178px] rounded-b-2xl overflow-hidden border border-[#E8D7B5]/25">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeSlide?.url || activeIdx}
+                      initial={{ opacity: 0, scale: 1.06 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                      className="w-full h-full"
+                    >
+                      {activeSlide?.mediaType === 'video' ? (
+                        <video
+                          src={resolveMediaUrl(activeSlide.url)}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={resolveMediaUrl(activeSlide?.url)}
+                          alt={activeSlide?.caption || 'Royal Celebration Portrait'}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/75 via-transparent to-transparent" />
+
+                  {/* Bottom Frosted Caption inside Arch Portrait */}
+                  <div className="glass-pill absolute bottom-4 left-4 right-4 px-4 py-3 rounded-xl">
+                    <p className="text-[9px] uppercase tracking-[0.24em] text-[#C5A15B] font-semibold">
+                      Atelier Portrait • 0{activeIdx + 1}
+                    </p>
+                    <p className="font-display text-lg text-[#F8F5EF] leading-tight line-clamp-1 mt-0.5">
+                      {activeSlide?.caption || 'Royal Mandap Architecture'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Overlapping Secondary Floating Portrait */}
+              <div
+                ref={secondaryPortraitRef}
+                className="glass-burgundy p-2 rounded-2xl w-40 xl:w-44 absolute -bottom-8 -left-10 shadow-2xl -rotate-3"
+              >
+                <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-[#C5A15B]/45">
+                  <img
+                    src={resolveMediaUrl(secondaryImage)}
+                    alt="Curated Floral Detail"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2.5 right-2.5 text-[9px] uppercase tracking-[0.2em] text-[#E8D7B5] font-medium">
+                    Bespoke Detail
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Subtle Scroll Indicator */}
+      {/* Subtle Glass Scroll Indicator */}
       <button
         type="button"
         onClick={scrollToNext}
         aria-label="Scroll down"
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-[#E8D7B5]/80 hover:text-[#C5A15B] transition-colors"
+        className="glass-pill absolute bottom-6 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-full flex items-center gap-2 text-[#E8D7B5]/90 hover:text-[#C5A15B] transition-colors"
       >
-        <span className="text-[10px] uppercase tracking-[0.28em]">Discover</span>
+        <span className="text-[10px] uppercase tracking-[0.26em]">Discover</span>
         <motion.div
-          animate={{ y: [0, 6, 0] }}
+          animate={{ y: [0, 4, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ChevronDown className="w-4 h-4 text-[#C5A15B]" />
+          <ChevronDown className="w-3.5 h-3.5 text-[#C5A15B]" />
         </motion.div>
       </button>
     </section>

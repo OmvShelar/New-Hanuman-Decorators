@@ -33,11 +33,12 @@ const getBootstrap = asyncHandler(async (req, res) => {
 });
 
 const getHomepage = asyncHandler(async (req, res) => {
-  const [content, services, projects, testimonials] = await Promise.all([
+  const [content, services, projects, testimonials, gallery] = await Promise.all([
     HomepageContent.findOne().lean(),
     Service.find({ isPublished: true }).sort({ isFeatured: -1, displayOrder: 1, createdAt: 1 }).lean(),
     Project.find({ isPublished: true }).sort({ isFeatured: -1, displayOrder: 1, createdAt: -1 }).lean(),
     Testimonial.find({ isPublished: true }).sort({ displayOrder: 1, createdAt: -1 }).lean(),
+    GalleryImage.find({ isPublished: true }).sort({ displayOrder: 1, createdAt: -1 }).lean(),
   ]);
 
   return sendResponse(res, 200, 'Homepage loaded', {
@@ -45,6 +46,7 @@ const getHomepage = asyncHandler(async (req, res) => {
     services,
     projects,
     testimonials,
+    gallery,
   });
 });
 

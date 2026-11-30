@@ -33,17 +33,19 @@ export default function Footer() {
                 'Crafting royal Indian wedding mandaps, opulent reception stages, and unforgettable floral celebrations with timeless craftsmanship.'}
             </p>
             <div className="flex items-center gap-3 pt-2">
-              {settings?.instagramUrl && (
-                <a
-                  href={settings.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                  className="w-10 h-10 border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-              )}
+              <a
+                href={
+                  settings?.instagramUrl && settings.instagramUrl !== 'https://instagram.com'
+                    ? settings.instagramUrl
+                    : 'https://www.instagram.com/new_hanuman_decorators/'
+                }
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="w-10 h-10 border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
               {settings?.facebookUrl && (
                 <a
                   href={settings.facebookUrl}

@@ -144,7 +144,7 @@ const homepageContentSchema = new mongoose.Schema(
       default:
         'Behind-the-scenes floral artistry, stage architecture and celebration highlights.',
     },
-    instagramHandle: { type: String, default: '@newhanumandecorators' },
+    instagramHandle: { type: String, default: '@new_hanuman_decorators' },
     instagramImages: {
       type: [
         {

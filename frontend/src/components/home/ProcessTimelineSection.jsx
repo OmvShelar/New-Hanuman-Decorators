@@ -55,8 +55,15 @@ export default function ProcessTimelineSection({ content }) {
   }, [steps.length]);
 
   return (
-    <section ref={sectionRef} className="py-20 lg:py-28 bg-[#FDFBF7] border-y border-[#E8D7B5]/80">
-      <div className="editorial-container">
+    <section
+      ref={sectionRef}
+      className="relative py-20 lg:py-28 bg-[#F8F5EF] border-y border-[#E8D7B5]/80 overflow-hidden"
+    >
+      {/* Ambient Soft Glow Orbs for Glassmorphism */}
+      <div className="pointer-events-none absolute top-20 left-10 w-80 h-80 rounded-full bg-[#C5A15B]/20 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-16 right-10 w-96 h-96 rounded-full bg-[#681C35]/12 blur-[130px]" />
+
+      <div className="editorial-container relative z-10">
         <SectionHeader
           eyebrow={content?.processEyebrow || 'OUR PROCESS'}
           title={content?.processHeading || 'The Signature Experience'}
@@ -87,12 +94,12 @@ export default function ProcessTimelineSection({ content }) {
                   }`}
                 >
                   {/* Center Medallion Node */}
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#4A1026] border-2 border-[#C5A15B] items-center justify-center text-xs font-semibold tracking-widest text-[#E8D7B5] shadow-md z-10">
+                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#4A1026] border-2 border-[#C5A15B] items-center justify-center text-xs font-semibold tracking-widest text-[#E8D7B5] shadow-gold z-10">
                     {step.stepNumber || `0${index + 1}`}
                   </div>
 
                   <div
-                    className={`w-full md:w-[44%] bg-[#F8F5EF] border border-[#E8D7B5] p-7 hover:border-[#C5A15B] transition-colors duration-300 ${
+                    className={`w-full md:w-[44%] glass-ivory rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 ${
                       isLeft ? 'md:text-right' : 'md:text-left'
                     }`}
                   >
