@@ -139,6 +139,12 @@
   background: #C5A15B !important;
 }
 
+@media (max-width: 1023px) {
+  .hero-swiper .swiper-pagination {
+    display: none;
+  }
+}
+
 .swiper-dark-dots .swiper-pagination-bullet {
   background: rgba(74, 16, 38, 0.25);
 }

@@ -11,12 +11,12 @@ export default function Footer() {
   const quickLinks = (navigation || []).filter((n) => !n.isCta && n.isVisible !== false).slice(0, 6);
 
   const signatureServices = [
+    { label: 'Building & Event Lightings', path: '/services/building-street-event-lightings' },
     { label: 'Weddings & Mandaps', path: '/services/royal-wedding-mandap-stage-architecture' },
     { label: 'Simple Engagements', path: '/services/engagement-ring-ceremony-couple-lounge' },
     { label: 'Balloon Birthdays', path: '/services/bespoke-birthday-party-milestone-styling' },
     { label: 'Yellow Haldi & Mehendi', path: '/services/haldi-mehendi-garden-sangeet-lounges' },
     { label: 'Baby Showers & Cradles', path: '/services/baby-shower-naming-ceremony-decor' },
-    { label: 'Corporate & VIP Setups', path: '/services/corporate-parties-galas-brand-launches' },
   ];
 
   return (

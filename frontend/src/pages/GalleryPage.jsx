@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Expand } from 'lucide-react';
 import { publicApi } from '../services/api';
@@ -11,11 +12,19 @@ import Lightbox from '../components/common/Lightbox';
 const PAGE_SIZE = 36;
 
 export default function GalleryPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialCat = searchParams.get('category') || 'All';
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [category, setCategory] = useState('All');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [category, setCategory] = useState(initialCat);
+  const [visibleCount, setVisibleCount] = useState(initialCat === 'All' ? PAGE_SIZE : 200);
   const [lightboxIdx, setLightboxIdx] = useState(-1);
+
+  useEffect(() => {
+    const paramCat = searchParams.get('category') || 'All';
+    setCategory(paramCat);
+    setVisibleCount(paramCat === 'All' ? PAGE_SIZE : 200);
+  }, [searchParams]);
 
   useEffect(() => {
     publicApi
@@ -50,6 +59,8 @@ export default function GalleryPage() {
   const handleSelectCategory = (cat) => {
     setCategory(cat);
     setVisibleCount(cat === 'All' ? PAGE_SIZE : 200);
+    if (cat === 'All') setSearchParams({});
+    else setSearchParams({ category: cat });
   };
 
   const displayed = useMemo(() => {
@@ -61,8 +72,8 @@ export default function GalleryPage() {
       <SEOHead pageKey="gallery" canonicalPath="/gallery" />
       <PageBanner
         eyebrow="PHOTO GALLERY"
-        title="Decoration Photos"
-        subtitle="Browse all our real event photos sorted neatly by Weddings, Birthdays, Engagements, Haldi & Mehendi, Baby Showers, Corporate, VIP & Festival setups."
+        title="Decoration & Lighting Photos"
+        subtitle="Browse all real photos sorted neatly by Lightings, Weddings, Birthdays, Engagements, Haldi & Mehendi, Baby Showers, Corporate, VIP & Festival setups."
         imageUrl="/uploads/real/real-night-chandelier-corridor.jpg"
       />
 

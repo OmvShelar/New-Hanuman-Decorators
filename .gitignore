@@ -19,4 +19,5 @@ backend/uploads/*
 !backend/uploads/seed/
 !backend/uploads/real/
 frontend/public/uploads/*.mp4
+frontend/public/uploads/lightings/*.mp4
 

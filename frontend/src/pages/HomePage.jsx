@@ -47,10 +47,22 @@ import { buildWhatsAppUrl } from '../utils/media';
 
 const CURATED_REAL_PORTRAITS = [
   {
+    url: '/uploads/lightings/IMG_20261108_230123.jpg',
+    title: 'Grand Warm U-Swag Building Lighting',
+    category: 'Lightings',
+    description: 'Specialty cascading warm curtain swags lighting up a full commercial facade.',
+  },
+  {
     url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
     title: 'Red & White Arched Wedding Stage',
     category: 'Weddings',
     description: 'Wedding stage with crimson velvet alcoves, chandeliers and fresh floral border.',
+  },
+  {
+    url: '/uploads/lightings/IMG_20250929_232950.jpg',
+    title: 'Golden Starlight Street Canopy',
+    category: 'Lightings',
+    description: 'Full overhead warm fairy-light ceiling canopy spanning across a festive street.',
   },
   {
     url: '/uploads/IMG-20251211-WA0025.jpg',
@@ -65,6 +77,12 @@ const CURATED_REAL_PORTRAITS = [
     description: 'Traditional yellow genda phool curtains bordered with fresh green leaves.',
   },
   {
+    url: '/uploads/lightings/IMG_20251104_214724.jpg',
+    title: 'Purple & Gold Bridge Beam Lighting',
+    category: 'Lightings',
+    description: 'Wide riverfront bridge and sky-beam light decoration reflecting over water.',
+  },
+  {
     url: '/uploads/IMG-20260124-WA0020.jpg',
     title: 'Simple White Pleats & Floral Ring Stage',
     category: 'Engagements',
@@ -75,6 +93,12 @@ const CURATED_REAL_PORTRAITS = [
     title: 'Golden Cradle & Lotus Naming Stage',
     category: 'Baby Showers',
     description: 'Traditional baby cradle set softly in front of pastel lotus printed curtains.',
+  },
+  {
+    url: '/uploads/lightings/IMG_20260503_232730.jpg',
+    title: 'Starlight & Paper Lantern Aisle',
+    category: 'Lightings',
+    description: 'Checkered entrance path glowing under fairy-light strings and hanging globe lanterns.',
   },
   {
     url: '/uploads/real/real-night-chandelier-corridor.jpg',
@@ -201,6 +225,7 @@ export default function HomePage() {
   const [activeServiceCat, setActiveServiceCat] = useState('All');
   const [activePortraitIdx, setActivePortraitIdx] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
+  const [lightboxPool, setLightboxPool] = useState('showcase');
 
   const testimonialPrevRef = useRef(null);
   const testimonialNextRef = useRef(null);
@@ -350,6 +375,20 @@ export default function HomePage() {
     return (featured.length ? featured : services).slice(0, 6);
   }, [services, activeServiceCat]);
 
+  const lightingPhotos = useMemo(() => {
+    const list = gallery.filter((g) => g.category === 'Lightings' && g.imageUrl);
+    if (list.length > 0) {
+      return list.map((g) => ({
+        url: g.imageUrl,
+        imageUrl: g.imageUrl,
+        title: g.title,
+        category: g.category,
+        description: g.description,
+      }));
+    }
+    return CURATED_REAL_PORTRAITS.filter((item) => item.category === 'Lightings');
+  }, [gallery]);
+
   const socialTiles = useMemo(() => {
     const customCmsTiles = (content.instagramImages || []).filter(
       (t) => t.url && !t.url.startsWith('/uploads/seed/')
@@ -392,8 +431,19 @@ export default function HomePage() {
   }
 
   const openLightboxByUrl = (url) => {
+    setLightboxPool('showcase');
     const idx = showcaseImages.findIndex((img) => img.url === url);
     setLightboxIndex(idx >= 0 ? idx : 0);
+  };
+
+  const openShowcaseIndex = (idx) => {
+    setLightboxPool('showcase');
+    setLightboxIndex(idx);
+  };
+
+  const openLightingLightbox = (idx) => {
+    setLightboxPool('lightings');
+    setLightboxIndex(idx);
   };
 
   const renderSection = (key) => {
@@ -459,13 +509,13 @@ export default function HomePage() {
                       </button>
                     </RevealImage>
 
-                    {/* Overlapping Secondary Counter-Parallax Portrait */}
+                    {/* Overlapping Secondary Counter-Parallax Portrait (sm+ so mobile portrait stays uncluttered) */}
                     <ScrollTiltCard
                       initialRotate={4}
                       initialY={40}
-                      className="absolute -bottom-5 -right-2 sm:-bottom-6 sm:-right-6 md:-right-10 w-28 sm:w-44 md:w-52 z-20"
+                      className="hidden sm:block absolute -bottom-6 -right-6 md:-right-10 w-44 md:w-52 z-20"
                     >
-                      <ParallaxFrame offset={-20} className="rounded-2xl glass-ivory p-1.5 sm:p-2">
+                      <ParallaxFrame offset={-20} className="rounded-2xl glass-ivory p-2">
                         <button
                           type="button"
                           onClick={() => openLightboxByUrl(secondaryAtelierPortrait?.url)}
@@ -473,12 +523,12 @@ export default function HomePage() {
                         >
                           <SmartImage
                             src={secondaryAtelierPortrait?.url}
-                            alt={secondaryAtelierPortrait?.title || 'Curated Floral Artistry'}
+                            alt={secondaryAtelierPortrait?.title || 'Floral Detail'}
                             className="w-full h-full transition-transform duration-700 group-hover:scale-105"
                             width={600}
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/75 via-transparent to-transparent" />
-                          <span className="absolute bottom-2 left-2.5 right-2.5 text-left text-[8px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E8D7B5] font-medium line-clamp-1">
+                          <span className="absolute bottom-2 left-2.5 right-2.5 text-left text-[10px] uppercase tracking-[0.16em] text-[#E8D7B5] font-medium line-clamp-1">
                             {secondaryAtelierPortrait?.category || 'Highlight'}
                           </span>
                         </button>
@@ -486,7 +536,7 @@ export default function HomePage() {
                     </ScrollTiltCard>
 
                     {/* Floating Glassmorphism Signature Card */}
-                    <div className="glass-ivory absolute bottom-3 left-3 sm:bottom-6 sm:-left-6 z-20 px-3.5 py-2.5 sm:px-5 sm:py-4 rounded-2xl max-w-[195px] sm:max-w-[260px]">
+                    <div className="glass-ivory absolute bottom-3 left-3 right-3 sm:right-auto sm:bottom-6 sm:-left-6 z-20 px-4 py-2.5 sm:px-5 sm:py-4 rounded-2xl sm:max-w-[260px]">
                       <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#A98748] font-semibold">
                         {settings?.marathiName || 'न्यू हनुमान डेकोरेटर्स'}
                       </p>
@@ -563,97 +613,183 @@ export default function HomePage() {
             {/* Slanted Scroll-Driven Visual Ribbon Carousel */}
             <SlantedScrollCarousel
               images={showcaseImages}
-              onSelectImage={(idx) => setLightboxIndex(idx)}
+              onSelectImage={openShowcaseIndex}
             />
           </div>
         );
 
       case 'services':
         return (
-          <section
-            key="services"
-            className="relative py-16 sm:py-20 lg:py-28 bg-[#F8F5EF] border-b border-[#E8D7B5]/80 overflow-hidden"
-          >
-            {/* Ambient Orbs for Frosted Glass Service Cards */}
-            <div className="pointer-events-none absolute top-24 right-0 w-96 h-96 rounded-full bg-[#C5A15B]/20 blur-[130px]" />
-            <div className="pointer-events-none absolute bottom-12 -left-16 w-80 h-80 rounded-full bg-[#681C35]/12 blur-[120px]" />
+          <div key="services">
+            <section className="relative py-16 sm:py-20 lg:py-28 bg-[#F8F5EF] border-b border-[#E8D7B5]/80 overflow-hidden">
+              {/* Ambient Orbs for Frosted Glass Service Cards */}
+              <div className="pointer-events-none absolute top-24 right-0 w-96 h-96 rounded-full bg-[#C5A15B]/20 blur-[130px]" />
+              <div className="pointer-events-none absolute bottom-12 -left-16 w-80 h-80 rounded-full bg-[#681C35]/12 blur-[120px]" />
 
-            <div className="editorial-container relative z-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 sm:mb-8">
-                <SectionHeader
-                  eyebrow={content.servicesEyebrow || 'WHAT WE DO'}
-                  title={content.servicesHeading || 'Our Decoration Services'}
-                  subtitle={content.servicesSubtitle}
-                />
-                <Link
-                  to="/services"
-                  className="glass-pill-light self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:bg-[#4A1026] hover:text-[#F8F5EF] transition-all shrink-0"
-                >
-                  <span>All {services.length || 8} Services</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-
-              {/* Celebration Category Pills (Horizontally swipeable on mobile) */}
-              <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 gap-2 mb-8 sm:mb-10">
-                {serviceCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActiveServiceCat(cat)}
-                    className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
-                      activeServiceCat === cat
-                        ? 'bg-[#4A1026] text-[#E8D7B5] shadow-editorial border border-[#4A1026]'
-                        : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'
-                    }`}
+              <div className="editorial-container relative z-10">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 sm:mb-8">
+                  <SectionHeader
+                    eyebrow={content.servicesEyebrow || 'WHAT WE DO'}
+                    title={content.servicesHeading || 'Our Decoration & Lighting Services'}
+                    subtitle={content.servicesSubtitle}
+                  />
+                  <Link
+                    to="/services"
+                    className="glass-pill-light self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:bg-[#4A1026] hover:text-[#F8F5EF] transition-all shrink-0"
                   >
-                    {cat}
-                  </button>
-                ))}
-              </div>
+                    <span>All {services.length || 9} Services</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
 
-              <StaggerRevealGrid
-                key={activeServiceCat}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
-              >
-                {featuredServices.map((srv, idx) => (
-                  <div key={srv._id} className="stagger-item">
-                    <Link
-                      to={`/services/${srv.slug}`}
-                      className="group glass-ivory rounded-2xl overflow-hidden h-full flex flex-col transition-transform duration-500 hover:-translate-y-1.5"
+                {/* Celebration Category Pills (Horizontally swipeable on mobile) */}
+                <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 gap-2 mb-8 sm:mb-10">
+                  {serviceCategories.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setActiveServiceCat(cat)}
+                      className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
+                        activeServiceCat === cat
+                          ? 'bg-[#4A1026] text-[#E8D7B5] shadow-editorial border border-[#4A1026]'
+                          : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'
+                      }`}
                     >
-                      <div className="relative aspect-[16/11] overflow-hidden">
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+
+                <StaggerRevealGrid
+                  key={activeServiceCat}
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+                >
+                  {featuredServices.map((srv, idx) => (
+                    <div key={srv._id} className="stagger-item">
+                      <Link
+                        to={`/services/${srv.slug}`}
+                        className="group glass-ivory rounded-2xl overflow-hidden h-full flex flex-col transition-transform duration-500 hover:-translate-y-1.5"
+                      >
+                        <div className="relative aspect-[16/11] overflow-hidden">
+                          <SmartImage
+                            src={preferRealUrl(srv.coverImageUrl, idx)}
+                            alt={srv.title}
+                            width={750}
+                            className="w-full h-full transition-transform duration-700 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/35 via-transparent to-transparent" />
+                          <div className="glass-pill-light absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] text-[#4A1026] font-semibold">
+                            {srv.category}
+                          </div>
+                        </div>
+                        <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
+                          <div>
+                            <h3 className="font-display text-2xl text-[#4A1026] group-hover:text-[#681C35] transition-colors">
+                              {srv.title}
+                            </h3>
+                            <p className="mt-2.5 text-sm text-[#171514]/75 leading-relaxed line-clamp-3">
+                              {srv.shortDescription}
+                            </p>
+                          </div>
+                          <div className="mt-6 pt-4 border-t border-[#C5A15B]/30 flex items-center justify-between text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
+                            <span>View Photos &amp; Details</span>
+                            <ArrowRight className="w-4 h-4 text-[#C5A15B] transition-transform duration-300 group-hover:translate-x-1.5" />
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  ))}
+                </StaggerRevealGrid>
+              </div>
+            </section>
+
+            {/* OUR SPECIALTY HIGHLIGHT: Building, Street & Event Lightings */}
+            {lightingPhotos.length > 0 && (
+              <section
+                id="lightings-specialty"
+                className="relative py-16 sm:py-20 lg:py-28 bg-[#1F0711] text-[#F8F5EF] overflow-hidden border-b border-[#C5A15B]/30"
+              >
+                <div className="pointer-events-none absolute -top-24 left-10 w-80 h-80 rounded-full bg-[#C5A15B]/25 blur-[130px]" />
+                <div className="pointer-events-none absolute bottom-0 right-10 w-96 h-96 rounded-full bg-[#D9A7A5]/18 blur-[135px]" />
+
+                <div className="editorial-container relative z-10">
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+                    <div className="max-w-2xl">
+                      <span className="glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#C5A15B] font-semibold mb-4">
+                        <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                        <span>Our Best-Known Work • Lightings Specialty</span>
+                      </span>
+                      <h2 className="font-display text-3xl sm:text-5xl text-[#F8F5EF] leading-[1.1]">
+                        Building, Street &amp; Home Lightings
+                      </h2>
+                      <p className="mt-3 text-sm sm:text-base text-[#E8D7B5]/85 leading-relaxed">
+                        Lighting up entire venues cleanly is what people know us best for — from wedding houses and showroom buildings to overhead street starlight canopies and riverfront lighting.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <Link
+                        to="/gallery?category=Lightings"
+                        className="inline-flex items-center gap-2 bg-[#C5A15B] text-[#171514] px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E8D7B5] transition-colors shadow-gold"
+                      >
+                        <span>All {lightingPhotos.length} Lighting Photos</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        to="/services/building-street-event-lightings"
+                        className="glass-pill px-5 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] text-[#E8D7B5] hover:border-[#C5A15B] transition-colors"
+                      >
+                        Details
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* 4 Key Lighting Capabilities */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8 sm:mb-10">
+                    {[
+                      { title: 'Showrooms & Hotels', note: 'Multi-floor U-swag curtains & neat outlines' },
+                      { title: 'Home Wedding Lights', note: 'Diamond fairy grids across full family houses' },
+                      { title: 'Street & Chowk Nets', note: 'Wide starlight canopies with globe lanterns' },
+                      { title: 'Entrance & Bridges', note: 'Starry aisle gates & outdoor beam lighting' },
+                    ].map((cap) => (
+                      <div key={cap.title} className="glass-burgundy rounded-2xl p-4 sm:p-5">
+                        <p className="font-display text-lg sm:text-xl text-[#F8F5EF]">{cap.title}</p>
+                        <p className="mt-1 text-xs text-[#E8D7B5]/75 leading-relaxed">{cap.note}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Real Lighting Gallery Strip */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                    {lightingPhotos.slice(0, 8).map((item, idx) => (
+                      <button
+                        key={item.url}
+                        type="button"
+                        onClick={() => openLightingLightbox(idx)}
+                        className="group relative aspect-[4/3] sm:aspect-[4/5] rounded-2xl overflow-hidden border border-[#C5A15B]/35 text-left focus:outline-none focus:ring-2 focus:ring-[#C5A15B]"
+                      >
                         <SmartImage
-                          src={preferRealUrl(srv.coverImageUrl, idx)}
-                          alt={srv.title}
+                          src={item.url}
+                          alt={item.title}
                           width={750}
                           className="w-full h-full transition-transform duration-700 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/35 via-transparent to-transparent" />
-                        <div className="glass-pill-light absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] text-[#4A1026] font-semibold">
-                          {srv.category}
-                        </div>
-                      </div>
-                      <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
-                        <div>
-                          <h3 className="font-display text-2xl text-[#4A1026] group-hover:text-[#681C35] transition-colors">
-                            {srv.title}
-                          </h3>
-                          <p className="mt-2.5 text-sm text-[#171514]/75 leading-relaxed line-clamp-3">
-                            {srv.shortDescription}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/85 via-transparent to-transparent" />
+                        <span className="glass-pill absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center text-[#E8D7B5] opacity-85 group-hover:scale-110 transition-transform">
+                          <Expand className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="glass-burgundy absolute bottom-2.5 left-2.5 right-2.5 px-3 py-2 rounded-xl">
+                          <p className="font-display text-xs sm:text-base text-[#F8F5EF] line-clamp-1">
+                            {item.title}
                           </p>
                         </div>
-                        <div className="mt-6 pt-4 border-t border-[#C5A15B]/30 flex items-center justify-between text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
-                          <span>View Photos &amp; Details</span>
-                          <ArrowRight className="w-4 h-4 text-[#C5A15B] transition-transform duration-300 group-hover:translate-x-1.5" />
-                        </div>
-                      </div>
-                    </Link>
+                      </button>
+                    ))}
                   </div>
-                ))}
-              </StaggerRevealGrid>
-            </div>
-          </section>
+                </div>
+              </section>
+            )}
+          </div>
         );
 
       case 'projects':
@@ -751,10 +887,10 @@ export default function HomePage() {
               </div>
             </section>
 
-            {/* 3D Architectural Coverflow Perspective Slider */}
+            {/* 3D Spotlight Slider */}
             <SignaturePerspectiveSlider
               images={showcaseImages}
-              onSelectImage={(idx) => setLightboxIndex(idx)}
+              onSelectImage={openShowcaseIndex}
             />
           </div>
         );
@@ -1186,7 +1322,7 @@ export default function HomePage() {
       <SEOHead pageKey="home" canonicalPath="/" />
       {orderedSections.map((s) => renderSection(s.key))}
       <Lightbox
-        images={showcaseImages}
+        images={lightboxPool === 'lightings' ? lightingPhotos : showcaseImages}
         activeIndex={lightboxIndex}
         onClose={() => setLightboxIndex(-1)}
         onNavigate={(nextIdx) => setLightboxIndex(nextIdx)}

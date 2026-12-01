@@ -23,6 +23,7 @@ const schema = z.object({
 });
 
 const EVENT_TYPES = [
+  'Lightings & Building Illumination',
   'Weddings',
   'Engagements',
   'Birthdays',
@@ -31,7 +32,7 @@ const EVENT_TYPES = [
   'VIP Events',
   'Haldi & Mehendi',
   'Festival Decor',
-  'Custom Theme Celebration',
+  'Custom Function Setup',
 ];
 
 export default function EnquiryForm({

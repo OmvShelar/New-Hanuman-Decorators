@@ -1,9 +1,10 @@
 import { FULL_GALLERY_CATALOG } from './uploadsCatalog';
 
-const STORAGE_KEY = 'nhd_studio_cms_v3';
+const STORAGE_KEY = 'nhd_studio_cms_v4';
 const SESSION_KEY = 'nhd_studio_admin_session_v2';
 
 export const EVENT_CATEGORIES = [
+  'Lightings',
   'Weddings',
   'Engagements',
   'Birthdays',
@@ -39,9 +40,9 @@ function createInitialState() {
     settings: {
       businessName: 'New Hanuman Decorators',
       marathiName: 'न्यू हनुमान डेकोरेटर्स',
-      tagline: 'Simple, Graceful Decoration for Every Celebration',
+      tagline: 'Simple, Graceful Decor & Specialty Building Lightings',
       shortDescription:
-        'Clean, warm decoration for weddings, engagements, yellow haldi ceremonies, balloon birthdays, baby showers, corporate meets, and family functions across Kolhapur.',
+        'Specialty building, street & home lightings along with neat decoration for weddings, engagements, yellow haldi, balloon birthdays, baby showers, and family functions across Kolhapur.',
       phone: '+91 98230 00000',
       whatsappNumber: '919823000000',
       email: 'hello@newhanumandecorators.com',
@@ -53,7 +54,7 @@ function createInitialState() {
       facebookUrl: 'https://facebook.com',
       businessHours: 'Monday – Sunday: 10:00 AM – 8:30 PM',
       copyrightText: 'New Hanuman Decorators, Kolhapur. All Rights Reserved.',
-      defaultOgImage: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
+      defaultOgImage: '/uploads/lightings/IMG_20261108_230123.jpg',
       logoLightUrl: '',
       logoDarkUrl: '',
     },
@@ -73,36 +74,36 @@ function createInitialState() {
       home: {
         pageKey: 'home',
         pageLabel: 'Homepage',
-        metaTitle: 'New Hanuman Decorators | Weddings, Haldi, Birthdays & Event Decor in Kolhapur',
+        metaTitle: 'New Hanuman Decorators | Building Lightings, Weddings, Haldi & Birthdays in Kolhapur',
         metaDescription:
-          'Simple, tasteful decoration in Kolhapur for weddings, engagements, balloon birthdays, yellow haldi setups, baby showers, corporate functions and festival mandaps.',
+          'Specialty decorative building, home & street lightings plus clean setups in Kolhapur for weddings, engagements, balloon birthdays, yellow haldi, baby showers and family functions.',
         metaKeywords:
-          'New Hanuman Decorators, Kolhapur decorators, wedding stages, haldi decoration, birthday balloons, engagement backdrop, baby shower decor',
-        ogTitle: 'New Hanuman Decorators — Graceful Decor for Your Special Days',
-        ogImage: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
+          'New Hanuman Decorators, Kolhapur lightings, building lighting, wedding stages, haldi decoration, birthday balloons, engagement backdrop',
+        ogTitle: 'New Hanuman Decorators — Lightings & Graceful Event Decor',
+        ogImage: '/uploads/lightings/IMG_20261108_230123.jpg',
       },
       about: {
         pageKey: 'about',
         pageLabel: 'About Us',
         metaTitle: 'About Us | New Hanuman Decorators',
         metaDescription:
-          'Get to know New Hanuman Decorators, Kolhapur — clean setups, fresh flowers, and honest service for all family celebrations.',
+          'Get to know New Hanuman Decorators, Kolhapur — known for expert building lightings, clean setups, fresh flowers, and honest service.',
         ogImage: '/uploads/real/real-palace-jali-ivory-stage.jpg',
       },
       services: {
         pageKey: 'services',
         pageLabel: 'Services',
-        metaTitle: 'Decoration Services | New Hanuman Decorators',
+        metaTitle: 'Decoration & Lighting Services | New Hanuman Decorators',
         metaDescription:
-          'Browse decoration setups for Weddings, Engagements, Balloon Birthdays, Haldi & Mehendi, Baby Showers, Corporate Events, and Festival Pandals.',
-        ogImage: '/uploads/real/real-crystal-drape-aisle.jpg',
+          'Browse Building & Street Lightings, Weddings, Engagements, Balloon Birthdays, Haldi & Mehendi, Baby Showers, Corporate Events, and Festival Pandals.',
+        ogImage: '/uploads/lightings/IMG_20250929_232950.jpg',
       },
       projects: {
         pageKey: 'projects',
         pageLabel: 'Our Work / Portfolio',
         metaTitle: 'Our Work | New Hanuman Decorators',
         metaDescription:
-          'See real wedding stages, balloon birthday walls, yellow haldi backdrops, engagement sofas and seating setups by New Hanuman Decorators.',
+          'See real building lightings, street canopies, wedding stages, balloon birthday walls, yellow haldi backdrops and engagement setups.',
         ogImage: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
       },
       gallery: {
@@ -110,15 +111,15 @@ function createInitialState() {
         pageLabel: 'Gallery',
         metaTitle: 'Photo Gallery | New Hanuman Decorators',
         metaDescription:
-          'View all event decoration photos arranged cleanly by category.',
-        ogImage: '/uploads/real/real-night-chandelier-corridor.jpg',
+          'View all event decoration & building lighting photos arranged neatly by category.',
+        ogImage: '/uploads/lightings/IMG_20261108_230123.jpg',
       },
       contact: {
         pageKey: 'contact',
         pageLabel: 'Contact Us',
         metaTitle: 'Contact Us | New Hanuman Decorators',
         metaDescription:
-          'Call, message on WhatsApp, or send your function dates to discuss event decoration.',
+          'Call, message on WhatsApp, or send your function dates to discuss decoration and lighting.',
         ogImage: '/uploads/real/real-red-rose-gold-arch-stage.jpg',
       },
       faq: {
@@ -126,7 +127,7 @@ function createInitialState() {
         pageLabel: 'FAQ',
         metaTitle: 'Frequently Asked Questions | New Hanuman Decorators',
         metaDescription:
-          'Simple answers to common questions about booking, customization and venue setup.',
+          'Simple answers to common questions about booking, building lightings and venue setup.',
         ogImage: '/uploads/real/real-palace-jali-ivory-stage.jpg',
       },
       privacy: {
@@ -145,9 +146,9 @@ function createInitialState() {
 
     homepage: {
       heroEyebrow: 'NEW HANUMAN DECORATORS  •  KOLHAPUR  •  न्यू हनुमान डेकोरेटर्स',
-      heroHeadline: 'Graceful Decor for Every Special Day.',
+      heroHeadline: 'Graceful Decor & Specialty Lightings.',
       heroSubheadline:
-        'From wedding mandaps and yellow haldi corners to simple engagement stages, colourful balloon birthdays, and family gatherings — neat setups done with care.',
+        'Known best for building, street & bungalow lightings alongside neat setups for weddings, haldi, simple engagements, and balloon birthdays.',
       heroPrimaryCtaText: 'See Our Work',
       heroPrimaryCtaLink: '/projects',
       heroSecondaryCtaText: 'Book With Us',
@@ -155,44 +156,44 @@ function createInitialState() {
       heroSlides: [
         {
           _id: 'hs_1',
-          url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
+          url: '/uploads/lightings/IMG_20261108_230123.jpg',
           mediaType: 'image',
-          caption: 'Red & White Arched Wedding Stage',
+          caption: 'Our Specialty: Building Swag Lighting',
           order: 0,
         },
         {
           _id: 'hs_2',
-          url: '/uploads/real/real-palace-jali-ivory-stage.jpg',
+          url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
           mediaType: 'image',
-          caption: 'Cream Carved Jali Stage Setup',
+          caption: 'Red & White Arched Wedding Stage',
           order: 1,
         },
         {
           _id: 'hs_3',
-          url: '/uploads/IMG-20260124-WA0037.jpg',
+          url: '/uploads/lightings/IMG_20250929_232950.jpg',
           mediaType: 'image',
-          caption: 'Bright Yellow Marigold Haldi Backdrop',
+          caption: 'Starlight Street Overhead Canopy',
           order: 2,
         },
         {
           _id: 'hs_4',
-          url: '/uploads/IMG-20251211-WA0025.jpg',
+          url: '/uploads/IMG-20260124-WA0037.jpg',
           mediaType: 'image',
-          caption: 'Pastel Balloon & Light-Up Birthday Stage',
+          caption: 'Bright Yellow Marigold Haldi Backdrop',
           order: 3,
         },
         {
           _id: 'hs_5',
-          url: '/uploads/IMG-20260124-WA0020.jpg',
+          url: '/uploads/IMG-20251211-WA0025.jpg',
           mediaType: 'image',
-          caption: 'Simple White Engagement Sofa Stage',
+          caption: 'Pastel Balloon & Light-Up Birthday Stage',
           order: 4,
         },
         {
           _id: 'hs_6',
-          url: '/uploads/real/real-night-chandelier-corridor.jpg',
+          url: '/uploads/IMG-20260124-WA0020.jpg',
           mediaType: 'image',
-          caption: 'Evening Chandelier Entrance Walkway',
+          caption: 'Simple White Engagement Sofa Stage',
           order: 5,
         },
       ],
@@ -208,20 +209,27 @@ function createInitialState() {
       introCtaLink: '/about',
 
       servicesEyebrow: 'WHAT WE DO',
-      servicesHeading: 'Our Decoration Services',
+      servicesHeading: 'Our Decoration & Lighting Services',
       servicesSubtitle:
-        'Clean, well-arranged setups for Weddings, Engagements, Birthdays, Haldi & Mehendi, Baby Showers, Corporate Meets, and Festival Pandals.',
+        'Specialists in Building & Event Lightings along with clean setups for Weddings, Engagements, Birthdays, Haldi & Mehendi, Baby Showers, Corporate Meets, and Festival Pandals.',
 
       projectsEyebrow: 'RECENT SETUPS',
-      projectsHeading: 'Featured Celebration Work',
+      projectsHeading: 'Featured Lighting & Event Work',
       projectsSubtitle:
-        'Real photos from wedding stages, yellow haldi backdrops, balloon birthdays, simple engagements, and hall gatherings.',
+        'Real photos from our specialty building lightings, street canopies, wedding stages, yellow haldi backdrops, balloon birthdays, and engagements.',
 
       whyChooseEyebrow: 'WHY CHOOSE US',
       whyChooseHeading: 'Simple Promises We Keep',
       whyChooseSubtitle:
         'Honest work, neat finishing, and timely setup for every family and venue.',
       whyChooseItems: [
+        {
+          _id: 'wc_0',
+          title: 'Specialty Building & Street Lightings',
+          description:
+            'Our strongest expertise: multi-floor showroom swag lighting, wedding home grids, street starlight canopies, and bridge lights.',
+          icon: 'Sparkles',
+        },
         {
           _id: 'wc_1',
           title: 'Neat & Clean Setup',
@@ -261,7 +269,7 @@ function createInitialState() {
           _id: 'wc_6',
           title: 'Complete Venue Support',
           description:
-            'Stage, entrance gate, mandap, dining tables, seating, and lighting handled together in one place.',
+            'Stage, entrance gate, mandap, lighting, dining tables, and seating handled together in one place.',
           icon: 'ShieldCheck',
         },
       ],
@@ -269,10 +277,10 @@ function createInitialState() {
       statsEyebrow: 'OUR JOURNEY',
       statsHeading: 'Trusted by Families Across Kolhapur',
       stats: [
-        { _id: 'st_1', label: 'Functions Decorated', value: 250, suffix: '+', isPlaceholder: false },
+        { _id: 'st_1', label: 'Functions & Lightings Done', value: 250, suffix: '+', isPlaceholder: false },
         { _id: 'st_2', label: 'Happy Families', value: 180, suffix: '+', isPlaceholder: false },
         { _id: 'st_3', label: 'Years of Experience', value: 15, suffix: '+', isPlaceholder: false },
-        { _id: 'st_4', label: 'Real Setups Shared', value: 230, suffix: '+', isPlaceholder: false },
+        { _id: 'st_4', label: 'Real Setups Shared', value: 259, suffix: '+', isPlaceholder: false },
       ],
 
       processEyebrow: 'HOW WE WORK',
@@ -285,21 +293,21 @@ function createInitialState() {
           stepNumber: '01',
           title: 'Tell Us Your Occasion',
           description:
-            'Share your date, venue, and the kind of stage, haldi, or birthday setup you want.',
+            'Share your date, venue, and the kind of lighting, stage, haldi, or birthday setup you want.',
         },
         {
           _id: 'ps_2',
           stepNumber: '02',
           title: 'Venue Check & Options',
           description:
-            'We visit your home, hall, or lawn and show simple colour and stage ideas within your budget.',
+            'We visit your home, building, hall, or lawn and show simple colour and lighting options within your budget.',
         },
         {
           _id: 'ps_3',
           stepNumber: '03',
           title: 'Timely Venue Setup',
           description:
-            'Our team arrives early to put up the backdrop, flowers, balloons, drapes, seating, and lights.',
+            'Our team arrives early to put up the lights, backdrop, flowers, balloons, drapes, and seating.',
         },
         {
           _id: 'ps_4',
@@ -316,24 +324,24 @@ function createInitialState() {
         'Warm feedback from families and organizers we have decorated for in and around Kolhapur.',
 
       enquiryEyebrow: 'GET IN TOUCH',
-      enquiryHeading: "Let's Plan Your Event Decor.",
+      enquiryHeading: "Let's Plan Your Event & Lightings.",
       enquirySubtitle:
-        'Send us your event date, venue, and type of function. We will reply with simple options and estimates.',
+        'Send us your event date, venue, and type of function or building lighting. We will reply with simple options and estimates.',
 
       instagramEyebrow: 'INSTAGRAM',
       instagramHeading: 'Follow Our Recent Work.',
       instagramSubtitle:
-        'Fresh stage photos, yellow haldi backdrops, and balloon setups posted on @new_hanuman_decorators.',
+        'Fresh building lightings, stage photos, yellow haldi backdrops, and balloon setups posted on @new_hanuman_decorators.',
       instagramHandle: '@new_hanuman_decorators',
       instagramImages: [
-        { _id: 'ig_1', url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg', caption: 'Red & White Wedding Stage' },
-        { _id: 'ig_2', url: '/uploads/IMG-20260124-WA0037.jpg', caption: 'Yellow Marigold Haldi Wall' },
-        { _id: 'ig_3', url: '/uploads/IMG-20251211-WA0025.jpg', caption: 'First Birthday Balloon Setup' },
-        { _id: 'ig_4', url: '/uploads/IMG-20260124-WA0020.jpg', caption: 'Simple White Engagement Stage' },
-        { _id: 'ig_5', url: '/uploads/IMG_20260125_090110.jpg', caption: 'Lotus Baby Cradle Setup' },
-        { _id: 'ig_6', url: '/uploads/real/real-night-chandelier-corridor.jpg', caption: 'Evening Chandelier Walkway' },
-        { _id: 'ig_7', url: '/uploads/real/real-palace-jali-ivory-stage.jpg', caption: 'Cream Carved Jali Stage' },
-        { _id: 'ig_8', url: '/uploads/real/real-ganpati-altar.jpg', caption: 'Traditional Ganpati Altar' },
+        { _id: 'ig_1', url: '/uploads/lightings/IMG_20261108_230123.jpg', caption: 'Building U-Swag Warm Lighting' },
+        { _id: 'ig_2', url: '/uploads/lightings/IMG_20250929_232950.jpg', caption: 'Street Starlight Canopy' },
+        { _id: 'ig_3', url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg', caption: 'Red & White Wedding Stage' },
+        { _id: 'ig_4', url: '/uploads/IMG-20260124-WA0037.jpg', caption: 'Yellow Marigold Haldi Wall' },
+        { _id: 'ig_5', url: '/uploads/IMG-20251211-WA0025.jpg', caption: 'First Birthday Balloon Setup' },
+        { _id: 'ig_6', url: '/uploads/lightings/IMG_20251104_214724.jpg', caption: 'Bridge & Waterfront Lighting' },
+        { _id: 'ig_7', url: '/uploads/IMG-20260124-WA0020.jpg', caption: 'Simple White Engagement Stage' },
+        { _id: 'ig_8', url: '/uploads/IMG_20260125_090110.jpg', caption: 'Lotus Baby Cradle Setup' },
       ],
 
       sections: [
@@ -352,56 +360,56 @@ function createInitialState() {
 
     about: {
       heroEyebrow: 'OUR STORY',
-      heroTitle: 'Simple, Warm Decor Crafted With Care',
+      heroTitle: 'Simple, Warm Decor & Expert Lightings',
       heroSubtitle:
-        'Based in Kolhapur, New Hanuman Decorators decorates weddings, engagements, yellow haldi ceremonies, balloon birthdays, baby showers, and local events.',
+        'Based in Kolhapur, New Hanuman Decorators is best known for building, home & street lightings alongside neat setups for weddings, haldi, birthdays, and family functions.',
       heroImageUrl: '/uploads/real/real-palace-jali-ivory-stage.jpg',
       storyHeading: 'Honest Craftsmanship for Every Family',
-      storyImageUrl: '/uploads/real/real-night-chandelier-corridor.jpg',
+      storyImageUrl: '/uploads/lightings/IMG_20261108_230123.jpg',
       storyContent:
-        'New Hanuman Decorators started in Kolhapur with a simple goal: to decorate every family function neatly, on time, and without stress. Over the years we have styled everything from courtyard haldi tents and home baby showers to large wedding mandaps, reception stages, birthday balloon backdrops, and banquet halls.\n\nOur crew handles woodwork panels, clean draping, fresh flowers, balloons, lights, red carpets, and dining seating directly in-house so every setup stays affordable, orderly, and reliable.',
+        'New Hanuman Decorators started in Kolhapur with a simple goal: to decorate every family function neatly, on time, and without stress. Alongside wedding mandaps, haldi backdrops, engagement stages, and birthday balloons, decorative lighting is our strongest craft — from wedding home grids and hotel facades to full street starlight canopies.\n\nOur crew handles woodwork panels, clean draping, outdoor LED string work, fresh flowers, balloons, red carpets, and dining seating directly in-house so every setup stays affordable, orderly, and reliable.',
       missionHeading: 'Our Purpose',
       missionText:
-        'To give every host a clean, bright, and pleasant venue using fresh flowers, neat fabric work, and calm, punctual service.',
+        'To brighten every home, building, and celebration hall with clean lighting, fresh flowers, neat fabric work, and calm, punctual service.',
       visionHeading: 'What Guides Us',
       visionText:
-        'Simple communication, fair work, and thoughtful decoration that makes guests feel welcome.',
+        'Simple communication, fair work, and dependable execution that makes guests feel welcome.',
       expertiseHeading: 'What We Handle',
       expertiseItems: [
         {
           _id: 'ex_1',
+          title: 'Building, Bungalow & Street Lightings (Our Specialty)',
+          description:
+            'Full multi-story U-swag curtains, wedding house diamond nets, showroom illumination, street overhead starlight canopies, and bridge lighting.',
+        },
+        {
+          _id: 'ex_2',
           title: 'Wedding Mandaps & Stage Backdrops',
           description:
             'Carved jali stages, white and red floral arches, banana-leaf wedding mandaps, and neat lawn setups.',
         },
         {
-          _id: 'ex_2',
+          _id: 'ex_3',
           title: 'Bright Yellow Haldi & Home Rituals',
           description:
             'Yellow marigold walls, sunny home tents, brass lamp corners, and traditional mogra backdrops.',
         },
         {
-          _id: 'ex_3',
+          _id: 'ex_4',
           title: 'Balloon Birthdays & Simple Engagements',
           description:
             'Colourful balloon arches, light-up name/ONE marquees, and clean, sober white engagement stages.',
         },
-        {
-          _id: 'ex_4',
-          title: 'Dining, Seating & Festive Pandals',
-          description:
-            'Round banquet tables, covered guest chairs, entrance walkways, and colourful neighbourhood mandaps.',
-        },
       ],
       teamHeading: 'Our Team & Crew',
-      teamSubtitle: 'Dedicated decorators, flower artists, balloon stylists, and setup crew.',
+      teamSubtitle: 'Dedicated lighting technicians, decorators, flower artists, and setup crew.',
       teamMembers: [
         {
           _id: 'tm_1',
-          name: 'Planning & Coordination',
-          role: 'Dates, Themes & Budgets',
-          bio: 'Helping families pick stage sizes, colours, and seating layouts that suit the hall or lawn.',
-          imageUrl: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
+          name: 'Decorative & Building Lighting Crew',
+          role: 'Our Specialty Team',
+          bio: 'Skilled in safe high-facade string rigging, diamond light grids, hotel facades, and starlight street canopies.',
+          imageUrl: '/uploads/lightings/IMG_20261108_230123.jpg',
         },
         {
           _id: 'tm_2',
@@ -412,7 +420,7 @@ function createInitialState() {
         },
         {
           _id: 'tm_3',
-          name: 'Tent, Seating & Lighting Crew',
+          name: 'Tent, Seating & Setup Crew',
           role: 'Venue Setup & Handover',
           bio: 'Setting up safe platforms, shade canopies, guest tables, and warm spotlights on schedule.',
           imageUrl: '/uploads/IMG-20260124-WA0037.jpg',
@@ -421,6 +429,27 @@ function createInitialState() {
     },
 
     services: [
+      {
+        _id: 'srv_0',
+        title: 'Building, Street & Event Lightings (Our Specialty)',
+        slug: 'building-street-event-lightings',
+        category: 'Lightings',
+        shortDescription:
+          'Our best-known craft: wedding home light grids, showroom & hotel facades, full street starlight canopies, and entrance walkways.',
+        detailedDescription:
+          'Decorative lighting is our core strength in Kolhapur. We light up residential marriage bungalows, multi-story commercial buildings, hotels, wide bazaar streets, garden plazas, riverfront bridges, and wedding reception walkways with neat, warm golden U-swag drapes, starlight overhead nets, globe lanterns, and heritage color washes.',
+        coverImageUrl: '/uploads/lightings/IMG_20261108_230123.jpg',
+        galleryImages: categorySamples('Lightings', 16, '/uploads/lightings/IMG_20261108_230123.jpg'),
+        features: [
+          'Full multi-story building U-swag & pixel outline lighting',
+          'Wedding bungalow diamond-net & terrace fairy lights',
+          'Street & chowk overhead starlight nets with globe lanterns',
+          'Hall entrance fairy-light curtains, trees & bridge lighting',
+        ],
+        isPublished: true,
+        isFeatured: true,
+        displayOrder: 0,
+      },
       {
         _id: 'srv_1',
         title: 'Wedding Stage Decors & Mandaps',
@@ -593,6 +622,40 @@ function createInitialState() {
 
     projects: [
       {
+        _id: 'prj_0',
+        title: 'Commercial Building, Showroom & Home Lightings',
+        slug: 'building-showroom-home-facade-lightings',
+        category: 'Lightings',
+        location: 'Kolhapur & Surrounding Markets',
+        eventDate: 'Our Specialty',
+        shortDescription: 'Multi-floor U-swag light curtains, hotel facades, showroom drops and wedding home grids.',
+        description:
+          'Our signature lighting work across Kolhapur — dressing multi-story commercial buildings, hotels, restaurants, and family marriage bungalows with crisp golden U-swag drapes, warm linear outlines, and full diamond fairy-light nets.',
+        coverImageUrl: '/uploads/lightings/IMG_20261108_230123.jpg',
+        images: categorySamples('Lightings', 14, '/uploads/lightings/IMG_20261108_230123.jpg'),
+        layoutSize: 'wide',
+        isPublished: true,
+        isFeatured: true,
+        displayOrder: 0,
+      },
+      {
+        _id: 'prj_9',
+        title: 'Starlight Street Canopies & Bridge Illumination',
+        slug: 'street-canopies-circle-bridge-lightings',
+        category: 'Lightings',
+        location: 'Bazaars, Chowks & Plazas',
+        eventDate: 'Festive & Wedding Canopies',
+        shortDescription: 'Overhead fairy-light street nets, hanging globe lanterns, park circles and bridge beam lights.',
+        description:
+          'Complete overhead street lighting and waterfront beam setups — covering market lanes, public squares, wedding driveways, and bridge arches in bright starlight nets and hanging lanterns.',
+        coverImageUrl: '/uploads/lightings/IMG_20250929_232950.jpg',
+        images: categorySamples('Lightings', 14, '/uploads/lightings/IMG_20250929_232950.jpg').reverse(),
+        layoutSize: 'portrait',
+        isPublished: true,
+        isFeatured: true,
+        displayOrder: 1,
+      },
+      {
         _id: 'prj_1',
         title: 'Red Velvet & White Arched Wedding Stages',
         slug: 'crimson-velvet-chandelier-arch-reception',
@@ -607,7 +670,7 @@ function createInitialState() {
         layoutSize: 'wide',
         isPublished: true,
         isFeatured: true,
-        displayOrder: 0,
+        displayOrder: 2,
       },
       {
         _id: 'prj_2',
@@ -624,7 +687,7 @@ function createInitialState() {
         layoutSize: 'landscape',
         isPublished: true,
         isFeatured: true,
-        displayOrder: 1,
+        displayOrder: 3,
       },
       {
         _id: 'prj_3',
@@ -641,7 +704,7 @@ function createInitialState() {
         layoutSize: 'landscape',
         isPublished: true,
         isFeatured: true,
-        displayOrder: 2,
+        displayOrder: 4,
       },
       {
         _id: 'prj_4',
@@ -658,7 +721,7 @@ function createInitialState() {
         layoutSize: 'portrait',
         isPublished: true,
         isFeatured: true,
-        displayOrder: 3,
+        displayOrder: 5,
       },
       {
         _id: 'prj_5',
@@ -675,7 +738,7 @@ function createInitialState() {
         layoutSize: 'landscape',
         isPublished: true,
         isFeatured: true,
-        displayOrder: 4,
+        displayOrder: 6,
       },
       {
         _id: 'prj_6',
@@ -692,7 +755,7 @@ function createInitialState() {
         layoutSize: 'wide',
         isPublished: true,
         isFeatured: true,
-        displayOrder: 5,
+        displayOrder: 7,
       },
       {
         _id: 'prj_7',
@@ -709,7 +772,7 @@ function createInitialState() {
         layoutSize: 'portrait',
         isPublished: true,
         isFeatured: false,
-        displayOrder: 6,
+        displayOrder: 8,
       },
       {
         _id: 'prj_8',
@@ -726,13 +789,25 @@ function createInitialState() {
         layoutSize: 'landscape',
         isPublished: true,
         isFeatured: false,
-        displayOrder: 7,
+        displayOrder: 9,
       },
     ],
 
     gallery: FULL_GALLERY_CATALOG,
 
     testimonials: [
+      {
+        _id: 'tes_0',
+        customerName: 'Naivedyam & Market Committee',
+        eventType: 'Lightings • Building & Street Canopy',
+        eventDate: 'Kolhapur',
+        rating: 5,
+        review:
+          'Their outdoor U-swag building lighting and full street starlight canopy turned the entire block bright and welcoming. Clean wiring and timely work.',
+        customerPhotoUrl: '/uploads/lightings/IMG_20261108_230123.jpg',
+        isPublished: true,
+        displayOrder: 0,
+      },
       {
         _id: 'tes_1',
         customerName: 'Patil Family',
@@ -743,7 +818,7 @@ function createInitialState() {
           'Everything from our morning banana-leaf mandap to the evening arched reception stage was neat, clean, and ready well on time.',
         customerPhotoUrl: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
         isPublished: true,
-        displayOrder: 0,
+        displayOrder: 1,
       },
       {
         _id: 'tes_2',
@@ -755,7 +830,7 @@ function createInitialState() {
           'We wanted a bright yellow marigold haldi corner at home and a simple white sofa stage for the engagement. Both setups came out lovely in photos.',
         customerPhotoUrl: '/uploads/IMG-20260124-WA0037.jpg',
         isPublished: true,
-        displayOrder: 1,
+        displayOrder: 2,
       },
       {
         _id: 'tes_3',
@@ -767,7 +842,7 @@ function createInitialState() {
           'The pastel balloon arch and glowing ONE stage made our baby’s first birthday so cheerful. Kids and relatives loved taking pictures there.',
         customerPhotoUrl: '/uploads/IMG-20251211-WA0025.jpg',
         isPublished: true,
-        displayOrder: 2,
+        displayOrder: 3,
       },
       {
         _id: 'tes_4',
@@ -779,54 +854,63 @@ function createInitialState() {
           'Soft lotus curtains with the golden cradle looked peaceful and simple. Very polite team and fair pricing.',
         customerPhotoUrl: '/uploads/IMG_20260125_090110.jpg',
         isPublished: true,
-        displayOrder: 3,
+        displayOrder: 4,
       },
     ],
 
     faqs: [
       {
+        _id: 'faq_0',
+        question: 'Do you do building, bungalow, and street lighting separately without full hall decor?',
+        answer:
+          'Yes! Lightings are our core specialty. You can book us purely for wedding bungalow illumination, commercial showrooms, hotels, Diwali building lighting, or overhead street starlight canopies.',
+        category: 'Lightings',
+        displayOrder: 0,
+        isPublished: true,
+      },
+      {
         _id: 'faq_1',
         question: 'What kind of functions do you decorate?',
         answer:
-          'We decorate Weddings, Engagements, Balloon Birthdays, Yellow Haldi & Mehendi, Baby Showers & Naming Cradles, Corporate Dinners/Meets, VIP Walkways, and Festival Pandals or Home Poojas.',
+          'We handle Building & Street Lightings, Weddings, Engagements, Balloon Birthdays, Yellow Haldi & Mehendi, Baby Showers & Naming Cradles, Corporate Dinners/Meets, VIP Walkways, and Festival Pandals.',
         category: 'Services',
-        displayOrder: 0,
+        displayOrder: 1,
         isPublished: true,
       },
       {
         _id: 'faq_2',
         question: 'Do you do simple small home functions as well as big lawn stages?',
         answer:
-          'Yes. Whether it is a small haldi canopy at home, a simple engagement sofa backdrop, or a wide lawn wedding stage, we adjust the size and setup to match your space.',
+          'Yes. Whether it is a small haldi canopy at home, home wedding lights, a simple engagement sofa backdrop, or a wide lawn wedding stage, we adjust the size and setup to match your space.',
         category: 'Booking',
-        displayOrder: 1,
+        displayOrder: 2,
         isPublished: true,
       },
       {
         _id: 'faq_3',
-        question: 'Can we choose balloon colours, flower types, or stage styles from your photos?',
+        question: 'Can we choose balloon colours, flower types, or lighting styles from your photos?',
         answer:
-          'Yes! You can pick any stage, haldi corner, or balloon arch from our Gallery and tell us your colour choice or name/number letters.',
+          'Yes! You can pick any stage, building lighting look, haldi corner, or balloon arch from our Gallery and tell us your colour choice or name/number letters.',
         category: 'Customization',
-        displayOrder: 2,
+        displayOrder: 3,
         isPublished: true,
       },
       {
         _id: 'faq_4',
         question: 'Do you also arrange dining tables, guest chairs, and tents?',
         answer:
-          'Yes. Along with stage and entrance decor, we arrange round dining tables, buffet counters, covered guest chairs, red carpets, lighting, and courtyard shade pandals.',
+          'Yes. Along with lighting, stage and entrance decor, we arrange round dining tables, buffet counters, covered guest chairs, red carpets, and courtyard shade pandals.',
         category: 'Setup',
-        displayOrder: 3,
+        displayOrder: 4,
         isPublished: true,
       },
       {
         _id: 'faq_5',
         question: 'Which areas do you serve?',
         answer:
-          'We are based in Kolhapur and decorate weddings, family functions, and events in Kolhapur and nearby cities across Maharashtra.',
+          'We are based in Kolhapur and decorate weddings, buildings, family functions, and events in Kolhapur and nearby cities across Maharashtra.',
         category: 'Locations',
-        displayOrder: 4,
+        displayOrder: 5,
         isPublished: true,
       },
     ],
