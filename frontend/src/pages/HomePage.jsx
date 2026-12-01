@@ -460,24 +460,95 @@ export default function HomePage() {
       case 'intro':
         return (
           <div key="intro">
-            {/* Perfect Layered Portrait Showcase Section */}
+            {/* Mobile-Only Quick Category Story Strip (App-like thumb navigation) */}
+            <section className="lg:hidden bg-[#220611] py-4 border-b border-[#C5A15B]/30">
+              <div className="flex gap-3.5 overflow-x-auto no-scrollbar px-4">
+                {[
+                  { cat: 'Lightings', label: 'Lightings', img: '/uploads/lightings/IMG_20261108_230123.jpg' },
+                  { cat: 'Weddings', label: 'Weddings', img: '/uploads/real/real-crimson-arch-chandelier-stage.jpg' },
+                  { cat: 'Haldi & Mehendi', label: 'Haldi', img: '/uploads/IMG-20260124-WA0037.jpg' },
+                  { cat: 'Birthdays', label: 'Birthdays', img: '/uploads/IMG-20251211-WA0025.jpg' },
+                  { cat: 'Engagements', label: 'Engagements', img: '/uploads/IMG-20260124-WA0020.jpg' },
+                  { cat: 'Baby Showers', label: 'Baby Shower', img: '/uploads/IMG_20260125_090110.jpg' },
+                  { cat: 'Corporate Parties', label: 'Corporate', img: '/uploads/IMG_20261024_113621.jpg' },
+                  { cat: 'Festival Decor', label: 'Festivals', img: '/uploads/real/real-ganpati-altar.jpg' },
+                ].map((story) => (
+                  <Link
+                    key={story.cat}
+                    to={`/gallery?category=${encodeURIComponent(story.cat)}`}
+                    className="shrink-0 flex flex-col items-center gap-1.5 w-[70px]"
+                  >
+                    <span className="p-0.5 rounded-2xl border border-[#C5A15B]/75 bg-[#4A1026] block w-16 h-16 overflow-hidden shadow-sm">
+                      <SmartImage
+                        src={story.img}
+                        alt={story.label}
+                        width={180}
+                        className="w-full h-full rounded-[14px]"
+                      />
+                    </span>
+                    <span className="text-[10px] tracking-wide text-[#E8D7B5] font-medium text-center truncate w-full">
+                      {story.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* Intro / About Section — Sleek Landscape Showcase on Mobile (< lg), Layered Arch Portrait on Desktop (>= lg) */}
             <section
               id="after-hero"
-              className="relative py-16 sm:py-20 lg:py-28 bg-[#F8F5EF] overflow-hidden"
+              className="relative py-12 sm:py-18 lg:py-28 bg-[#F8F5EF] overflow-hidden"
             >
               {/* Ambient Bokeh Orbs behind glass portrait badges */}
               <div className="pointer-events-none absolute top-16 -left-20 w-96 h-96 rounded-full bg-[#C5A15B]/20 blur-[130px]" />
               <div className="pointer-events-none absolute bottom-10 right-0 w-96 h-96 rounded-full bg-[#D9A7A5]/25 blur-[130px]" />
 
-              <div className="editorial-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-                {/* Left: Layered Dual Portrait Composition with Glassmorphism Frame */}
-                <div className="lg:col-span-6 relative pb-8 sm:pb-12">
-                  <div className="relative max-w-[340px] sm:max-w-[460px] lg:max-w-[500px] mx-auto lg:mx-0">
+              <div className="editorial-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
+                {/* Mobile Sleek Landscape Preview Card (< lg) */}
+                <div className="lg:hidden">
+                  <div className="glass-ivory p-2 rounded-2xl shadow-editorial">
+                    <div
+                      onClick={() => openLightboxByUrl(activePortrait?.url)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          openLightboxByUrl(activePortrait?.url);
+                        }
+                      }}
+                      className="relative aspect-[16/10] rounded-xl overflow-hidden cursor-pointer"
+                    >
+                      <SmartImage
+                        src={activePortrait?.url}
+                        alt={activePortrait?.title || 'New Hanuman Decorators'}
+                        className="w-full h-full"
+                        width={850}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/80 via-transparent to-transparent" />
+                      <span className="glass-pill absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-[#F8F5EF]">
+                        <Expand className="w-3.5 h-3.5 text-[#E8D7B5]" />
+                      </span>
+                      <div className="glass-burgundy absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl">
+                        <p className="text-[9px] uppercase tracking-[0.2em] text-[#C5A15B] font-semibold">
+                          {activePortrait?.category || 'Setup Preview'}
+                        </p>
+                        <p className="font-display text-base text-[#F8F5EF] line-clamp-1">
+                          {activePortrait?.title || 'Clean Floral Setup'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Desktop Layered Dual Arched Portrait Composition (>= lg untouched) */}
+                <div className="hidden lg:block lg:col-span-6 relative pb-12">
+                  <div className="relative max-w-[500px] mx-0">
                     {/* Ornamental Gold Halo */}
-                    <div className="hidden sm:block absolute -top-5 -left-5 right-8 bottom-8 rounded-t-[200px] rounded-b-3xl border border-[#C5A15B]/60 pointer-events-none" />
+                    <div className="absolute -top-5 -left-5 right-8 bottom-8 rounded-t-[200px] rounded-b-3xl border border-[#C5A15B]/60 pointer-events-none" />
 
                     {/* Master Arched Portrait */}
-                    <RevealImage className="relative aspect-[3/4] rounded-t-[140px] sm:rounded-t-[190px] rounded-b-3xl shadow-editorial border border-[#C5A15B]/50">
+                    <RevealImage className="relative aspect-[3/4] rounded-t-[190px] rounded-b-3xl shadow-editorial border border-[#C5A15B]/50">
                       <ScaleParallaxImage className="w-full h-[112%] -mt-[6%]" startScale={1.1} yShift={18}>
                         <AnimatePresence mode="wait">
                           <motion.div
@@ -491,7 +562,7 @@ export default function HomePage() {
                           >
                             <SmartImage
                               src={activePortrait?.url}
-                              alt={activePortrait?.title || 'New Hanuman Decorators Studio'}
+                              alt={activePortrait?.title || 'New Hanuman Decorators'}
                               className="w-full h-full"
                               width={1000}
                             />
@@ -503,17 +574,17 @@ export default function HomePage() {
                         type="button"
                         onClick={() => openLightboxByUrl(activePortrait?.url)}
                         aria-label="Expand portrait"
-                        className="glass-pill absolute top-5 right-5 sm:top-6 sm:right-6 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#F8F5EF] hover:scale-110 transition-transform"
+                        className="glass-pill absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center text-[#F8F5EF] hover:scale-110 transition-transform"
                       >
                         <Expand className="w-4 h-4 text-[#E8D7B5]" />
                       </button>
                     </RevealImage>
 
-                    {/* Overlapping Secondary Counter-Parallax Portrait (sm+ so mobile portrait stays uncluttered) */}
+                    {/* Overlapping Secondary Counter-Parallax Portrait */}
                     <ScrollTiltCard
                       initialRotate={4}
                       initialY={40}
-                      className="hidden sm:block absolute -bottom-6 -right-6 md:-right-10 w-44 md:w-52 z-20"
+                      className="absolute -bottom-6 -right-10 w-52 z-20"
                     >
                       <ParallaxFrame offset={-20} className="rounded-2xl glass-ivory p-2">
                         <button
@@ -536,11 +607,11 @@ export default function HomePage() {
                     </ScrollTiltCard>
 
                     {/* Floating Glassmorphism Signature Card */}
-                    <div className="glass-ivory absolute bottom-3 left-3 right-3 sm:right-auto sm:bottom-6 sm:-left-6 z-20 px-4 py-2.5 sm:px-5 sm:py-4 rounded-2xl sm:max-w-[260px]">
-                      <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#A98748] font-semibold">
+                    <div className="glass-ivory absolute bottom-6 -left-6 z-20 px-5 py-4 rounded-2xl max-w-[260px]">
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#A98748] font-semibold">
                         {settings?.marathiName || 'न्यू हनुमान डेकोरेटर्स'}
                       </p>
-                      <p className="font-display text-sm sm:text-lg text-[#4A1026] leading-snug mt-0.5 line-clamp-1">
+                      <p className="font-display text-lg text-[#4A1026] leading-snug mt-0.5 line-clamp-1">
                         {activePortrait?.title || 'Clean Floral Setup'}
                       </p>
                     </div>
@@ -548,14 +619,14 @@ export default function HomePage() {
                 </div>
 
                 {/* Right: Simple Copy + Interactive Preview Selector */}
-                <div className="lg:col-span-6 space-y-6">
+                <div className="lg:col-span-6 space-y-5 sm:space-y-6">
                   <SectionHeader
                     eyebrow={content.introEyebrow || 'ABOUT US'}
                     title={content.introHeading || 'Thoughtful Decor, Done Simply & Well.'}
                   />
                   <RevealBlock
                     delay={0.1}
-                    className="space-y-4 text-sm sm:text-base text-[#171514]/80 leading-relaxed"
+                    className="space-y-3.5 sm:space-y-4 text-sm sm:text-base text-[#171514]/80 leading-relaxed"
                   >
                     <p>{content.introParagraph1}</p>
                     {content.introParagraph2 && <p>{content.introParagraph2}</p>}
@@ -563,8 +634,8 @@ export default function HomePage() {
 
                   {/* Interactive Preview Strip */}
                   {atelierPortraits.length > 1 && (
-                    <RevealBlock delay={0.15} className="pt-2">
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#A98748] font-semibold mb-3">
+                    <RevealBlock delay={0.15} className="pt-1">
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#A98748] font-semibold mb-2.5">
                         Setup Previews
                       </p>
                       <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -573,7 +644,7 @@ export default function HomePage() {
                             key={item.url}
                             type="button"
                             onClick={() => setActivePortraitIdx(idx)}
-                            className={`group relative w-12 h-14 sm:w-16 sm:h-20 rounded-xl overflow-hidden border transition-all duration-300 ${
+                            className={`group relative w-12 h-12 sm:w-16 sm:h-20 rounded-xl overflow-hidden border transition-all duration-300 ${
                               activePortraitIdx === idx
                                 ? 'border-[#4A1026] ring-2 ring-[#C5A15B] scale-105 shadow-gold'
                                 : 'border-[#E8D7B5] opacity-70 hover:opacity-100'
@@ -591,17 +662,17 @@ export default function HomePage() {
                     </RevealBlock>
                   )}
 
-                  <RevealBlock delay={0.2} className="pt-3 flex flex-wrap items-center gap-3.5 sm:gap-5">
+                  <RevealBlock delay={0.2} className="pt-2 flex flex-wrap items-center gap-3 sm:gap-5">
                     <Link
                       to={content.introCtaLink || '/about'}
-                      className="inline-flex items-center gap-3 bg-[#4A1026] text-[#F8F5EF] px-6 sm:px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#681C35] transition-colors shadow-editorial"
+                      className="inline-flex items-center gap-2.5 bg-[#4A1026] text-[#F8F5EF] px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#681C35] transition-colors shadow-editorial"
                     >
                       <span>{content.introCtaText || 'Read Our Story'}</span>
                       <ArrowRight className="w-4 h-4 text-[#C5A15B]" />
                     </Link>
                     <Link
                       to="/gallery"
-                      className="glass-pill-light px-5 sm:px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold text-[#4A1026] hover:border-[#4A1026] transition-colors"
+                      className="glass-pill-light px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold text-[#4A1026] hover:border-[#4A1026] transition-colors"
                     >
                       See All Photos
                     </Link>
@@ -621,13 +692,13 @@ export default function HomePage() {
       case 'services':
         return (
           <div key="services">
-            <section className="relative py-16 sm:py-20 lg:py-28 bg-[#F8F5EF] border-b border-[#E8D7B5]/80 overflow-hidden">
+            <section className="relative py-14 sm:py-20 lg:py-28 bg-[#F8F5EF] border-b border-[#E8D7B5]/80 overflow-hidden">
               {/* Ambient Orbs for Frosted Glass Service Cards */}
               <div className="pointer-events-none absolute top-24 right-0 w-96 h-96 rounded-full bg-[#C5A15B]/20 blur-[130px]" />
               <div className="pointer-events-none absolute bottom-12 -left-16 w-80 h-80 rounded-full bg-[#681C35]/12 blur-[120px]" />
 
               <div className="editorial-container relative z-10">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 sm:mb-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-6 sm:mb-8">
                   <SectionHeader
                     eyebrow={content.servicesEyebrow || 'WHAT WE DO'}
                     title={content.servicesHeading || 'Our Decoration & Lighting Services'}
@@ -635,7 +706,7 @@ export default function HomePage() {
                   />
                   <Link
                     to="/services"
-                    className="glass-pill-light self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:bg-[#4A1026] hover:text-[#F8F5EF] transition-all shrink-0"
+                    className="glass-pill-light self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:bg-[#4A1026] hover:text-[#F8F5EF] transition-all shrink-0"
                   >
                     <span>All {services.length || 9} Services</span>
                     <ArrowRight className="w-4 h-4" />
@@ -643,7 +714,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Celebration Category Pills (Horizontally swipeable on mobile) */}
-                <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 gap-2 mb-8 sm:mb-10">
+                <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 gap-2 mb-6 sm:mb-10">
                   {serviceCategories.map((cat) => (
                     <button
                       key={cat}
@@ -660,12 +731,16 @@ export default function HomePage() {
                   ))}
                 </div>
 
+                {/* Horizontal Snap Deck on Mobile (< md), Multi-Column Grid on Tablet/Desktop */}
                 <StaggerRevealGrid
                   key={activeServiceCat}
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+                  className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-7 -mx-4 px-4 md:mx-0 md:px-0 pb-3 md:pb-0 no-scrollbar"
                 >
                   {featuredServices.map((srv, idx) => (
-                    <div key={srv._id} className="stagger-item">
+                    <div
+                      key={srv._id}
+                      className="stagger-item shrink-0 w-[80vw] sm:w-[60vw] md:w-auto snap-start"
+                    >
                       <Link
                         to={`/services/${srv.slug}`}
                         className="group glass-ivory rounded-2xl overflow-hidden h-full flex flex-col transition-transform duration-500 hover:-translate-y-1.5"
@@ -684,14 +759,14 @@ export default function HomePage() {
                         </div>
                         <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                           <div>
-                            <h3 className="font-display text-2xl text-[#4A1026] group-hover:text-[#681C35] transition-colors">
+                            <h3 className="font-display text-xl sm:text-2xl text-[#4A1026] group-hover:text-[#681C35] transition-colors">
                               {srv.title}
                             </h3>
-                            <p className="mt-2.5 text-sm text-[#171514]/75 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-sm text-[#171514]/75 leading-relaxed line-clamp-3">
                               {srv.shortDescription}
                             </p>
                           </div>
-                          <div className="mt-6 pt-4 border-t border-[#C5A15B]/30 flex items-center justify-between text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
+                          <div className="mt-5 pt-3.5 border-t border-[#C5A15B]/30 flex items-center justify-between text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
                             <span>View Photos &amp; Details</span>
                             <ArrowRight className="w-4 h-4 text-[#C5A15B] transition-transform duration-300 group-hover:translate-x-1.5" />
                           </div>
@@ -707,13 +782,13 @@ export default function HomePage() {
             {lightingPhotos.length > 0 && (
               <section
                 id="lightings-specialty"
-                className="relative py-16 sm:py-20 lg:py-28 bg-[#1F0711] text-[#F8F5EF] overflow-hidden border-b border-[#C5A15B]/30"
+                className="relative py-14 sm:py-20 lg:py-28 bg-[#1F0711] text-[#F8F5EF] overflow-hidden border-b border-[#C5A15B]/30"
               >
                 <div className="pointer-events-none absolute -top-24 left-10 w-80 h-80 rounded-full bg-[#C5A15B]/25 blur-[130px]" />
                 <div className="pointer-events-none absolute bottom-0 right-10 w-96 h-96 rounded-full bg-[#D9A7A5]/18 blur-[135px]" />
 
                 <div className="editorial-container relative z-10">
-                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-12">
                     <div className="max-w-2xl">
                       <span className="glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#C5A15B] font-semibold mb-4">
                         <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -730,14 +805,14 @@ export default function HomePage() {
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
                       <Link
                         to="/gallery?category=Lightings"
-                        className="inline-flex items-center gap-2 bg-[#C5A15B] text-[#171514] px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E8D7B5] transition-colors shadow-gold"
+                        className="inline-flex items-center gap-2 bg-[#C5A15B] text-[#171514] px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E8D7B5] transition-colors shadow-gold"
                       >
                         <span>All {lightingPhotos.length} Lighting Photos</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                       <Link
                         to="/services/building-street-event-lightings"
-                        className="glass-pill px-5 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] text-[#E8D7B5] hover:border-[#C5A15B] transition-colors"
+                        className="glass-pill px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] text-[#E8D7B5] hover:border-[#C5A15B] transition-colors"
                       >
                         Details
                       </Link>
@@ -745,28 +820,28 @@ export default function HomePage() {
                   </div>
 
                   {/* 4 Key Lighting Capabilities */}
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8 sm:mb-10">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-7 sm:mb-10">
                     {[
                       { title: 'Showrooms & Hotels', note: 'Multi-floor U-swag curtains & neat outlines' },
                       { title: 'Home Wedding Lights', note: 'Diamond fairy grids across full family houses' },
                       { title: 'Street & Chowk Nets', note: 'Wide starlight canopies with globe lanterns' },
                       { title: 'Entrance & Bridges', note: 'Starry aisle gates & outdoor beam lighting' },
                     ].map((cap) => (
-                      <div key={cap.title} className="glass-burgundy rounded-2xl p-4 sm:p-5">
-                        <p className="font-display text-lg sm:text-xl text-[#F8F5EF]">{cap.title}</p>
-                        <p className="mt-1 text-xs text-[#E8D7B5]/75 leading-relaxed">{cap.note}</p>
+                      <div key={cap.title} className="glass-burgundy rounded-2xl p-3.5 sm:p-5">
+                        <p className="font-display text-base sm:text-xl text-[#F8F5EF]">{cap.title}</p>
+                        <p className="mt-1 text-[11px] sm:text-xs text-[#E8D7B5]/75 leading-relaxed">{cap.note}</p>
                       </div>
                     ))}
                   </div>
 
-                  {/* Real Lighting Gallery Strip */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                  {/* Real Lighting Gallery Strip — Horizontal Snap Deck on Mobile, 4-Column Grid on sm+ */}
+                  <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:grid-cols-4 gap-3 sm:gap-5 -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 no-scrollbar">
                     {lightingPhotos.slice(0, 8).map((item, idx) => (
                       <button
                         key={item.url}
                         type="button"
                         onClick={() => openLightingLightbox(idx)}
-                        className="group relative aspect-[4/3] sm:aspect-[4/5] rounded-2xl overflow-hidden border border-[#C5A15B]/35 text-left focus:outline-none focus:ring-2 focus:ring-[#C5A15B]"
+                        className="group relative shrink-0 w-[64vw] sm:w-auto snap-start aspect-[3/4] sm:aspect-[4/5] rounded-2xl overflow-hidden border border-[#C5A15B]/35 text-left focus:outline-none focus:ring-2 focus:ring-[#C5A15B]"
                       >
                         <SmartImage
                           src={item.url}
@@ -795,11 +870,11 @@ export default function HomePage() {
       case 'projects':
         return (
           <div key="projects">
-            <section className="relative py-16 sm:py-20 lg:py-28 bg-[#FDFBF7] overflow-hidden">
+            <section className="relative py-14 sm:py-20 lg:py-28 bg-[#FDFBF7] overflow-hidden">
               <div className="pointer-events-none absolute top-16 left-1/4 w-96 h-96 rounded-full bg-[#E8D7B5]/40 blur-[130px]" />
 
               <div className="editorial-container relative z-10">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-12">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-8 sm:mb-12">
                   <SectionHeader
                     eyebrow={content.projectsEyebrow || 'RECENT SETUPS'}
                     title={content.projectsHeading || 'Featured Event Setups'}
@@ -823,15 +898,15 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Asymmetrical Portfolio Grid with Frosted Glass Caption Overlays */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+                {/* Horizontal Snap Deck on Mobile (< md), Asymmetrical Portfolio Grid on md+ */}
+                <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:grid-cols-12 gap-4 md:gap-6 -mx-4 px-4 md:mx-0 md:px-0 pb-3 md:pb-0 no-scrollbar">
                   {filteredProjects.map((project, idx) => {
                     const spanClass =
                       project.layoutSize === 'wide' || idx === 0
-                        ? 'md:col-span-7 aspect-[16/10]'
+                        ? 'md:col-span-7 md:aspect-[16/10]'
                         : project.layoutSize === 'portrait'
-                        ? 'md:col-span-5 aspect-[4/5] md:aspect-auto md:min-h-[380px]'
-                        : 'md:col-span-6 aspect-[16/11]';
+                        ? 'md:col-span-5 md:aspect-auto md:min-h-[380px]'
+                        : 'md:col-span-6 md:aspect-[16/11]';
 
                     return (
                       <motion.div
@@ -841,7 +916,7 @@ export default function HomePage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.15 }}
                         transition={{ duration: 0.65 }}
-                        className={`group relative overflow-hidden rounded-2xl border border-[#C5A15B]/40 bg-[#171514] shadow-editorial ${spanClass}`}
+                        className={`group relative shrink-0 w-[82vw] sm:w-[64vw] md:w-auto aspect-[4/5] snap-start overflow-hidden rounded-2xl border border-[#C5A15B]/40 bg-[#171514] shadow-editorial ${spanClass}`}
                       >
                         <Link to={`/projects/${project.slug}`} className="block w-full h-full">
                           <SmartImage
@@ -852,12 +927,12 @@ export default function HomePage() {
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/80 via-[#171514]/15 to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
 
-                          <div className="glass-burgundy absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-4 sm:p-5 rounded-xl flex items-end justify-between gap-4 transition-transform duration-500 group-hover:-translate-y-1">
+                          <div className="glass-burgundy absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 p-4 sm:p-5 rounded-xl flex items-end justify-between gap-3 transition-transform duration-500 group-hover:-translate-y-1">
                             <div>
                               <span className="inline-block text-[10px] uppercase tracking-[0.24em] text-[#C5A15B] mb-1">
                                 {project.category}
                               </span>
-                              <h3 className="font-display text-xl sm:text-2xl text-[#F8F5EF] leading-tight">
+                              <h3 className="font-display text-lg sm:text-2xl text-[#F8F5EF] leading-tight">
                                 {project.title}
                               </h3>
                               <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#E8D7B5]/85">
@@ -865,7 +940,7 @@ export default function HomePage() {
                                 <span>{project.location}</span>
                               </p>
                             </div>
-                            <span className="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-[#E8D7B5] shrink-0 group-hover:bg-[#C5A15B] group-hover:text-[#171514] transition-colors">
+                            <span className="glass-pill w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#E8D7B5] shrink-0 group-hover:bg-[#C5A15B] group-hover:text-[#171514] transition-colors">
                               <ArrowRight className="w-4 h-4" />
                             </span>
                           </div>

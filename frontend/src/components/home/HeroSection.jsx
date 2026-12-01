@@ -145,13 +145,7 @@ export default function HeroSection({ content, extraPortraits = [] }) {
                 className="h-full w-full object-cover animate-ken-burns"
               />
             )}
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(125deg, rgba(23,21,20,0.84) 0%, rgba(47,8,23,0.68) 48%, rgba(23,21,20,0.84) 100%)',
-              }}
-            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#171514]/65 via-[#240713]/40 to-[#171514]/95 lg:bg-[linear-gradient(125deg,rgba(23,21,20,0.84)_0%,rgba(47,8,23,0.68)_48%,rgba(23,21,20,0.84)_100%)]" />
           </SwiperSlide>
         ))}
       </Swiper>
@@ -160,91 +154,107 @@ export default function HeroSection({ content, extraPortraits = [] }) {
       <div className="pointer-events-none absolute top-24 right-1/4 w-96 h-96 rounded-full bg-[#C5A15B]/15 blur-[130px] z-[5]" />
       <div className="pointer-events-none absolute bottom-12 left-10 w-72 h-72 rounded-full bg-[#681C35]/35 blur-[120px] z-[5]" />
 
-      {/* Mobile Hero Layout (< lg) — compact, centered, tailored for mobile screens */}
-      <div className="relative z-10 w-full lg:hidden pt-20 pb-8 px-4">
-        <div className="max-w-md mx-auto flex flex-col items-center text-center">
+      {/* Mobile Story Hero Layout (< lg) — distinct full-bleed bottom-anchored experience */}
+      <div className="relative z-10 w-full min-h-[92svh] lg:hidden flex flex-col justify-between pt-20 pb-7 px-4">
+        {/* Top Story Progress Bars + Location Pill */}
+        <div className="space-y-3">
+          {slides.length > 1 && (
+            <div className="flex items-center gap-1.5">
+              {slides.map((s, idx) => (
+                <button
+                  key={s._id || idx}
+                  type="button"
+                  onClick={() => swiperRef.current?.slideToLoop(idx)}
+                  aria-label={`Jump to slide ${idx + 1}`}
+                  className="flex-1 py-1.5 group"
+                >
+                  <span
+                    className={`block h-[3px] rounded-full transition-all duration-300 ${
+                      activeIdx === idx
+                        ? 'bg-[#C5A15B] shadow-[0_0_8px_rgba(197,161,91,0.85)]'
+                        : idx < activeIdx
+                        ? 'bg-[#E8D7B5]/70'
+                        : 'bg-white/30 group-hover:bg-white/50'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-3.5 max-w-full"
+            transition={{ duration: 0.55 }}
+            className="glass-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-full max-w-full"
           >
             <Sparkles className="w-3 h-3 text-[#C5A15B] shrink-0" />
             <span className="text-[10px] uppercase tracking-[0.16em] text-[#E8D7B5] font-medium truncate">
               Kolhapur  •  न्यू हनुमान डेकोरेटर्स
             </span>
           </motion.div>
+        </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-display text-[2rem] sm:text-4xl font-medium text-[#F8F5EF] leading-[1.1] tracking-tight"
-          >
-            {content?.heroHeadline || 'Graceful Decor for Every Special Day.'}
-          </motion.h1>
+        {/* Bottom-Anchored Editorial Copy + Interactive Glass Switcher in Thumb Zone */}
+        <div className="mt-auto pt-36 space-y-4">
+          <div className="space-y-2.5 text-left">
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="font-display text-[2.15rem] sm:text-5xl font-medium text-[#F8F5EF] leading-[1.06] tracking-tight"
+            >
+              {content?.heroHeadline || 'Graceful Decor & Specialty Lightings.'}
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-2.5 text-[13px] sm:text-sm text-[#E8D7B5]/85 leading-relaxed font-light max-w-sm"
-          >
-            {content?.heroSubheadline ||
-              'Simple, neat setups for weddings, yellow haldi, balloon birthdays & family functions.'}
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="text-[13px] sm:text-sm text-[#E8D7B5]/90 leading-relaxed font-light line-clamp-2 max-w-md"
+            >
+              {content?.heroSubheadline ||
+                'Known best for building, street & home lightings alongside neat setups for weddings, haldi, simple engagements, and balloon birthdays.'}
+            </motion.p>
+          </div>
 
-          {/* Compact Arched Portrait Frame with Integrated Navigation */}
-          <div className="relative mt-5 w-full max-w-[235px] sm:max-w-[270px] mx-auto">
-            <div className="absolute -inset-2 rounded-t-[130px] rounded-b-2xl border border-[#C5A15B]/35 pointer-events-none" />
-            <div className="glass-burgundy p-2 rounded-t-[122px] rounded-b-2xl relative">
-              <div className="relative aspect-[4/5] rounded-t-[114px] rounded-b-xl overflow-hidden border border-[#E8D7B5]/25">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeSlide?.url || activeIdx}
-                    initial={{ opacity: 0.25, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0.25 }}
-                    transition={{ duration: 0.5 }}
-                    className="w-full h-full"
-                  >
-                    {activeSlide?.mediaType === 'video' ? (
-                      <video
-                        src={resolveMediaUrl(activeSlide.url)}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <img
-                        src={resolveMediaUrl(activeSlide?.url)}
-                        alt={activeSlide?.caption || 'New Hanuman Decorators'}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/82 via-transparent to-transparent" />
-                <div className="glass-pill absolute bottom-2.5 left-2.5 right-2.5 px-3 py-2 rounded-xl text-left">
-                  <p className="text-[8px] uppercase tracking-[0.2em] text-[#C5A15B] font-semibold">
-                    0{activeIdx + 1} / 0{slides.length}
-                  </p>
-                  <p className="font-display text-sm text-[#F8F5EF] leading-tight line-clamp-1 mt-0.5">
-                    {activeSlide?.caption || 'Event Setup'}
-                  </p>
+          {/* Active Photo Strip Bar + Controls */}
+          <div className="glass-burgundy rounded-2xl p-2.5 flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              {activeSlide?.url && (
+                <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#C5A15B]/55 shrink-0">
+                  {activeSlide.mediaType === 'video' ? (
+                    <video
+                      src={resolveMediaUrl(activeSlide.url)}
+                      muted
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={resolveMediaUrl(activeSlide.url)}
+                      alt={activeSlide.caption || 'Featured setup'}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                 </div>
+              )}
+              <div className="min-w-0 text-left">
+                <p className="text-[9px] uppercase tracking-[0.2em] text-[#C5A15B] font-semibold">
+                  0{activeIdx + 1} / 0{slides.length}  •  Showing Now
+                </p>
+                <p className="font-display text-sm text-[#F8F5EF] truncate mt-0.5">
+                  {activeSlide?.caption || 'Celebration Setup'}
+                </p>
               </div>
             </div>
 
             {slides.length > 1 && (
-              <>
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => swiperRef.current?.slidePrev()}
                   aria-label="Previous setup"
-                  className="glass-pill absolute top-1/2 -left-4 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-[#E8D7B5] active:scale-95"
+                  className="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-[#E8D7B5] active:scale-95"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -252,19 +262,19 @@ export default function HeroSection({ content, extraPortraits = [] }) {
                   type="button"
                   onClick={() => swiperRef.current?.slideNext()}
                   aria-label="Next setup"
-                  className="glass-pill absolute top-1/2 -right-4 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-[#E8D7B5] active:scale-95"
+                  className="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-[#E8D7B5] active:scale-95"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
-              </>
+              </div>
             )}
           </div>
 
-          {/* Crisp Side-by-Side 2-Button Action Row */}
-          <div className="mt-5 grid grid-cols-2 gap-2.5 w-full max-w-[330px]">
+          {/* Thumb-Zone Dual Button Bar */}
+          <div className="grid grid-cols-2 gap-2.5 pt-0.5">
             <Link
               to={content?.heroPrimaryCtaLink || '/projects'}
-              className="inline-flex items-center justify-center gap-1.5 bg-[#C5A15B] text-[#171514] px-4 py-3 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold shadow-gold"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#C5A15B] text-[#171514] px-4 py-3.5 rounded-full text-[11px] uppercase tracking-[0.15em] font-semibold shadow-gold"
             >
               <span>{content?.heroPrimaryCtaText || 'See Our Work'}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -272,28 +282,11 @@ export default function HeroSection({ content, extraPortraits = [] }) {
 
             <a
               href={content?.heroSecondaryCtaLink || '#enquiry'}
-              className="glass-pill inline-flex items-center justify-center text-[#F8F5EF] px-4 py-3 rounded-full text-[11px] uppercase tracking-[0.14em] font-medium"
+              className="glass-pill inline-flex items-center justify-center text-[#F8F5EF] px-4 py-3.5 rounded-full text-[11px] uppercase tracking-[0.15em] font-medium"
             >
               <span>{content?.heroSecondaryCtaText || 'Book With Us'}</span>
             </a>
           </div>
-
-          {/* Minimal Mobile Slide Indicators */}
-          {slides.length > 1 && (
-            <div className="mt-4 flex items-center justify-center gap-1.5">
-              {slides.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => swiperRef.current?.slideToLoop(idx)}
-                  aria-label={`Slide ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    activeIdx === idx ? 'w-6 bg-[#C5A15B]' : 'w-1.5 bg-[#E8D7B5]/40'
-                  }`}
-                />
-              ))}
-            </div>
-          )}
         </div>
       </div>
 

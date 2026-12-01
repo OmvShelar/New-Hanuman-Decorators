@@ -1,6 +1,6 @@
 import { FULL_GALLERY_CATALOG } from './uploadsCatalog';
 
-const STORAGE_KEY = 'nhd_studio_cms_v4';
+const STORAGE_KEY = 'nhd_studio_cms_v6';
 const SESSION_KEY = 'nhd_studio_admin_session_v2';
 
 export const EVENT_CATEGORIES = [
@@ -280,7 +280,7 @@ function createInitialState() {
         { _id: 'st_1', label: 'Functions & Lightings Done', value: 250, suffix: '+', isPlaceholder: false },
         { _id: 'st_2', label: 'Happy Families', value: 180, suffix: '+', isPlaceholder: false },
         { _id: 'st_3', label: 'Years of Experience', value: 15, suffix: '+', isPlaceholder: false },
-        { _id: 'st_4', label: 'Real Setups Shared', value: 259, suffix: '+', isPlaceholder: false },
+        { _id: 'st_4', label: 'Unique Photos Shared', value: 173, suffix: '', isPlaceholder: false },
       ],
 
       processEyebrow: 'HOW WE WORK',
