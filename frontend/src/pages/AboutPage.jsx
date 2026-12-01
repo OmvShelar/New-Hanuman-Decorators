@@ -36,8 +36,8 @@ export default function AboutPage() {
     <>
       <SEOHead pageKey="about" canonicalPath="/about" />
       <PageBanner
-        eyebrow={about.heroEyebrow || 'OUR HERITAGE & VISION'}
-        title={about.heroTitle || 'Architecture of Joyful Celebrations'}
+        eyebrow={about.heroEyebrow || 'OUR STORY'}
+        title={about.heroTitle || 'Simple, Warm Decor Crafted With Care'}
         subtitle={about.heroSubtitle}
         imageUrl={about.heroImageUrl || '/uploads/real/real-palace-jali-ivory-stage.jpg'}
       />
@@ -61,8 +61,8 @@ export default function AboutPage() {
 
           <div className="lg:col-span-6 space-y-6">
             <SectionHeader
-              eyebrow="BRAND STORY"
-              title={about.storyHeading || 'Crafted with Devotion & Design Discipline'}
+              eyebrow="ABOUT US"
+              title={about.storyHeading || 'Honest Craftsmanship for Every Family'}
             />
             <div className="space-y-4 text-sm sm:text-base text-[#171514]/80 leading-relaxed whitespace-pre-line">
               {about.storyContent}
@@ -79,7 +79,7 @@ export default function AboutPage() {
               01 • PURPOSE
             </p>
             <h2 className="font-display text-3xl text-[#4A1026] mt-2">
-              {about.missionHeading || 'Our Mission'}
+              {about.missionHeading || 'Our Purpose'}
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#171514]/80 leading-relaxed">
               {about.missionText}
@@ -88,10 +88,10 @@ export default function AboutPage() {
 
           <RevealBlock delay={0.1} className="bg-[#4A1026] text-[#F8F5EF] border border-[#C5A15B] p-8 sm:p-10">
             <p className="text-[11px] uppercase tracking-[0.26em] text-[#C5A15B] font-semibold">
-              02 • ASPIRATION
+              02 • PROMISE
             </p>
             <h2 className="font-display text-3xl text-[#E8D7B5] mt-2">
-              {about.visionHeading || 'Our Vision'}
+              {about.visionHeading || 'What Guides Us'}
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#E8D7B5]/85 leading-relaxed">
               {about.visionText}
@@ -105,8 +105,8 @@ export default function AboutPage() {
         <section className="py-20 lg:py-24 bg-[#F8F5EF]">
           <div className="editorial-container">
             <SectionHeader
-              eyebrow="DISCIPLINE"
-              title={about.expertiseHeading || 'Core Pillars of Expertise'}
+              eyebrow="WHAT WE DO"
+              title={about.expertiseHeading || 'What We Handle'}
               centered
             />
             <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-7">
@@ -137,8 +137,8 @@ export default function AboutPage() {
         <section className="py-20 lg:py-24 bg-[#FDFBF7] border-t border-[#E8D7B5]">
           <div className="editorial-container">
             <SectionHeader
-              eyebrow="THE ATELIER TEAM"
-              title={about.teamHeading || 'Studio Leadership & Artisans'}
+              eyebrow="OUR CREW"
+              title={about.teamHeading || 'Our Team & Setup Crew'}
               subtitle={about.teamSubtitle}
               centered
             />

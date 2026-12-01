@@ -37,9 +37,9 @@ export default function ServicesPage() {
     <>
       <SEOHead pageKey="services" canonicalPath="/services" />
       <PageBanner
-        eyebrow="BESPOKE DECORATION SERVICES"
-        title="Crafted for Every Ritual & Celebration"
-        subtitle="Explore our complete suite across Weddings, Engagements, Birthdays, Baby Showers, Corporate Parties, and VIP Events."
+        eyebrow="OUR SERVICES"
+        title="Decoration Services"
+        subtitle="Simple, neat setups for Weddings, Engagements, Balloon Birthdays, Yellow Haldi, Baby Showers, Corporate Meets, and Festival Pandals."
         imageUrl="/uploads/real/real-crystal-drape-aisle.jpg"
       />
 
@@ -49,13 +49,13 @@ export default function ServicesPage() {
 
         <div className="editorial-container relative z-10">
           {/* Category Filters */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+          <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 sm:justify-center gap-2.5 mb-10 sm:mb-12">
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] transition-all duration-300 ${
+                className={`shrink-0 whitespace-nowrap px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] transition-all duration-300 ${
                   selectedCategory === cat
                     ? 'bg-[#4A1026] text-[#E8D7B5] border border-[#4A1026] shadow-editorial'
                     : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'

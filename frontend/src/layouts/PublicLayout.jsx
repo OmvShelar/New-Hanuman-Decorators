@@ -17,7 +17,7 @@ export default function PublicLayout() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#171514]">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#171514] overflow-x-clip">
       <CinematicLoader />
       <ScrollProgressBar />
       <Navbar />

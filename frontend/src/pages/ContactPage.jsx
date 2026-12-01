@@ -12,9 +12,9 @@ export default function ContactPage() {
     <>
       <SEOHead pageKey="contact" canonicalPath="/contact" />
       <PageBanner
-        eyebrow="CONNECT WITH OUR STUDIO"
-        title="Begin Your Celebration Plan"
-        subtitle="Visit our design studio, speak with our team or submit your event dates for a bespoke decoration consultation."
+        eyebrow="CONTACT US"
+        title="Plan Your Function With Us"
+        subtitle="Call, message on WhatsApp, or share your event date and venue for simple, honest options."
         imageUrl="/uploads/real/real-red-rose-gold-arch-stage.jpg"
       />
 
@@ -25,7 +25,7 @@ export default function ContactPage() {
             <div className="glass-ivory rounded-2xl p-8 space-y-6">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.25em] text-[#A98748] font-semibold">
-                  STUDIO DETAILS
+                  CONTACT DETAILS
                 </p>
                 <h2 className="font-display text-3xl text-[#4A1026] mt-1">
                   {settings?.businessName || 'New Hanuman Decorators'}
@@ -66,7 +66,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3.5">
                     <MapPin className="w-4 h-4 text-[#C5A15B] shrink-0 mt-1" />
                     <div>
-                      <p className="text-[10px] uppercase tracking-widest text-[#A98748]">Studio Address</p>
+                      <p className="text-[10px] uppercase tracking-widest text-[#A98748]">Address</p>
                       <p>{settings.address}</p>
                     </div>
                   </div>

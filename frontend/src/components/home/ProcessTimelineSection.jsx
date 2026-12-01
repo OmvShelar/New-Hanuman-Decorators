@@ -65,11 +65,11 @@ export default function ProcessTimelineSection({ content }) {
 
       <div className="editorial-container relative z-10">
         <SectionHeader
-          eyebrow={content?.processEyebrow || 'OUR PROCESS'}
-          title={content?.processHeading || 'The Signature Experience'}
+          eyebrow={content?.processEyebrow || 'HOW WE WORK'}
+          title={content?.processHeading || 'Simple Steps From Idea to Function'}
           subtitle={
             content?.processSubtitle ||
-            'From your initial vision to the moment your guests step beneath the floral canopy, every stage unfolds seamlessly.'
+            'We keep planning straightforward and friendly so everything is ready on time.'
           }
           centered
         />

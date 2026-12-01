@@ -32,7 +32,7 @@ export default function Lightbox({ images = [], activeIndex = -1, onClose, onNav
             type="button"
             onClick={onClose}
             aria-label="Close lightbox"
-            className="absolute top-5 right-5 p-2.5 text-[#F8F5EF] border border-[#C5A15B]/50 hover:bg-[#4A1026] transition-colors"
+            className="glass-pill absolute top-4 right-4 sm:top-5 sm:right-5 z-20 p-2.5 rounded-full text-[#F8F5EF] hover:bg-[#4A1026] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -46,7 +46,7 @@ export default function Lightbox({ images = [], activeIndex = -1, onClose, onNav
                   onNavigate((activeIndex - 1 + images.length) % images.length);
                 }}
                 aria-label="Previous image"
-                className="absolute left-4 sm:left-8 p-3 text-[#F8F5EF] border border-[#C5A15B]/40 bg-[#171514]/60 hover:bg-[#4A1026] transition-colors"
+                className="glass-pill absolute left-2.5 sm:left-8 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full text-[#F8F5EF] hover:bg-[#4A1026] transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -57,7 +57,7 @@ export default function Lightbox({ images = [], activeIndex = -1, onClose, onNav
                   onNavigate((activeIndex + 1) % images.length);
                 }}
                 aria-label="Next image"
-                className="absolute right-4 sm:right-8 p-3 text-[#F8F5EF] border border-[#C5A15B]/40 bg-[#171514]/60 hover:bg-[#4A1026] transition-colors"
+                className="glass-pill absolute right-2.5 sm:right-8 top-1/2 -translate-y-1/2 z-20 p-2.5 sm:p-3 rounded-full text-[#F8F5EF] hover:bg-[#4A1026] transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -70,16 +70,16 @@ export default function Lightbox({ images = [], activeIndex = -1, onClose, onNav
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-w-5xl w-full flex flex-col items-center"
+            className="max-w-5xl w-full flex flex-col items-center px-2 sm:px-0"
           >
             <img
               src={resolveMediaUrl(current.imageUrl || current.url)}
               alt={current.title || current.caption || 'Decoration photograph'}
-              className="max-h-[78vh] w-auto object-contain border border-[#C5A15B]/40 shadow-2xl"
+              className="max-h-[70vh] sm:max-h-[78vh] w-auto max-w-full rounded-xl object-contain border border-[#C5A15B]/40 shadow-2xl"
             />
             {(current.title || current.caption || current.description) && (
-              <div className="mt-4 text-center max-w-xl">
-                <p className="font-display text-2xl text-[#E8D7B5]">
+              <div className="mt-4 text-center max-w-xl px-4">
+                <p className="font-display text-xl sm:text-2xl text-[#E8D7B5]">
                   {current.title || current.caption}
                 </p>
                 {current.description && (

@@ -77,10 +77,10 @@ export default function EnquiryForm({
         } p-8 sm:p-10 text-center space-y-4`}
       >
         <CheckCircle2 className="w-12 h-12 text-[#4A1026] mx-auto" />
-        <h3 className="font-display text-3xl text-[#4A1026]">Consultation Request Received</h3>
+        <h3 className="font-display text-3xl text-[#4A1026]">Enquiry Received</h3>
         <p className="text-sm text-[#171514]/80 max-w-md mx-auto leading-relaxed">
-          Thank you for reaching out to {settings?.businessName || 'New Hanuman Decorators'}. Our
-          design studio will review your celebration details and contact you shortly.
+          Thank you for writing to {settings?.businessName || 'New Hanuman Decorators'}. Our
+          team will look through your function details and reach out soon.
         </p>
         <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
           <button

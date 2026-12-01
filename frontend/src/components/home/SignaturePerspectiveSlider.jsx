@@ -16,11 +16,11 @@ export default function SignaturePerspectiveSlider({ images = [], onSelectImage 
   if (!images.length) return null;
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#2A0815] text-[#F8F5EF] overflow-hidden border-y border-[#C5A15B]/35">
+    <section className="relative py-14 sm:py-20 lg:py-28 bg-[#2A0815] text-[#F8F5EF] overflow-hidden border-y border-[#C5A15B]/35">
       {/* Subtle Blurred Background Artwork & Warm Bokeh Orbs for True Glassmorphism */}
       <div className="pointer-events-none absolute inset-0 opacity-25">
         <SmartImage
-          src={images[0]?.url || '/uploads/seed/hero-royal-mandap.jpg'}
+          src={images[0]?.url || '/uploads/real/real-crimson-arch-chandelier-stage.jpg'}
           alt=""
           className="w-full h-full blur-2xl scale-110"
           width={600}
@@ -31,11 +31,11 @@ export default function SignaturePerspectiveSlider({ images = [], onSelectImage 
       <div className="pointer-events-none absolute -bottom-24 left-12 w-96 h-96 rounded-full bg-[#D9A7A5]/15 blur-[130px]" />
 
       <div className="editorial-container relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-12">
           <SectionHeader
-            eyebrow="CURATED PORTRAIT GALLERY"
-            title="3D Architectural Spotlight"
-            subtitle="Swipe or glide through our signature celebration setups — each frame crafted for luminous evening portraits."
+            eyebrow="CLOSE-UP HIGHLIGHTS"
+            title="Popular Setups Up Close"
+            subtitle="Swipe through our favourite wedding stages, birthday balloon backdrops, haldi corners, and evening lighting setups."
             light
           />
 
@@ -45,7 +45,7 @@ export default function SignaturePerspectiveSlider({ images = [], onSelectImage 
               ref={prevRef}
               type="button"
               aria-label="Previous spotlight"
-              className="glass-pill w-11 h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-all duration-300"
+              className="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-all duration-300"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -53,7 +53,7 @@ export default function SignaturePerspectiveSlider({ images = [], onSelectImage 
               ref={nextRef}
               type="button"
               aria-label="Next spotlight"
-              className="glass-pill w-11 h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-all duration-300"
+              className="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-all duration-300"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -66,16 +66,16 @@ export default function SignaturePerspectiveSlider({ images = [], onSelectImage 
           grabCursor
           centeredSlides
           loop={images.length > 3}
-          slidesPerView={1.2}
+          slidesPerView={1.15}
           breakpoints={{
             640: { slidesPerView: 1.8 },
             1024: { slidesPerView: 2.6 },
             1280: { slidesPerView: 3 },
           }}
           coverflowEffect={{
-            rotate: 22,
+            rotate: 18,
             stretch: 0,
-            depth: 160,
+            depth: 130,
             modifier: 1,
             slideShadows: true,
           }}
@@ -89,7 +89,7 @@ export default function SignaturePerspectiveSlider({ images = [], onSelectImage 
             prevEl: prevRef.current,
             nextEl: nextRef.current,
           }}
-          className="pb-14 !overflow-visible"
+          className="pb-12 sm:pb-14 !overflow-visible"
         >
           {images.map((item, idx) => (
             <SwiperSlide key={`${item.url}-${idx}`}>
@@ -118,20 +118,20 @@ export default function SignaturePerspectiveSlider({ images = [], onSelectImage 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/88 via-[#171514]/20 to-transparent" />
 
-                  <span className="glass-pill absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-[#E8D7B5] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="glass-pill absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center text-[#E8D7B5] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <Expand className="w-4 h-4" />
                   </span>
 
-                  <div className="glass-burgundy absolute bottom-4 left-4 right-4 p-4 sm:p-5 rounded-xl">
-                    <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#C5A15B] font-semibold">
-                      <Sparkles className="w-3 h-3" />
-                      <span>{item.category || 'Signature Design'}</span>
+                  <div className="glass-burgundy absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3.5 sm:p-5 rounded-xl">
+                    <div className="flex items-center gap-2 text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#C5A15B] font-semibold">
+                      <Sparkles className="w-3 h-3 shrink-0" />
+                      <span className="truncate">{item.category || 'Signature Design'}</span>
                     </div>
-                    <h3 className="font-display text-2xl text-[#F8F5EF] mt-1 leading-tight">
+                    <h3 className="font-display text-lg sm:text-2xl text-[#F8F5EF] mt-1 leading-tight line-clamp-1">
                       {item.title || item.caption}
                     </h3>
                     {item.description && (
-                      <p className="text-xs text-[#E8D7B5]/80 mt-1.5 line-clamp-2">
+                      <p className="text-[11px] sm:text-xs text-[#E8D7B5]/80 mt-1 line-clamp-2">
                         {item.description}
                       </p>
                     )}

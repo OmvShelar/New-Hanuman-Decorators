@@ -172,8 +172,8 @@ export default function AdminEnquiriesPage() {
           </p>
         </div>
       ) : (
-        <div className="bg-[#FDFBF7] border border-[#E8D7B5] overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+        <div className="bg-[#FDFBF7] border border-[#E8D7B5] overflow-x-auto rounded-xl">
+          <table className="w-full min-w-[760px] text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E8D7B5] bg-[#F3EBDD]/70 text-[11px] uppercase tracking-[0.16em] text-[#4A1026]">
                 <th className="p-4">Client</th>

@@ -47,142 +47,124 @@ import { buildWhatsAppUrl } from '../utils/media';
 
 const CURATED_REAL_PORTRAITS = [
   {
-    url: '/uploads/real/real-night-chandelier-corridor.jpg',
-    title: 'Twilight Crystal Chandelier Corridor',
-    category: 'Entrance Architecture',
-    description: 'Luminous evening walkway framed by white drapes, floral beams and glowing chandeliers.',
-  },
-  {
     url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
-    title: 'Crimson Velvet & White Arched Stage',
-    category: 'Reception Stage',
-    description: 'Grand arched reception stage with crimson velvet alcoves, chandeliers and fresh floral border.',
+    title: 'Red & White Arched Wedding Stage',
+    category: 'Weddings',
+    description: 'Wedding stage with crimson velvet alcoves, chandeliers and fresh floral border.',
   },
   {
-    url: '/uploads/real/real-palace-jali-ivory-stage.jpg',
-    title: 'Royal Carved Jali & Ivory Palace Stage',
-    category: 'Wedding Stage',
-    description: 'Intricately carved ivory jali arches, warm uplighting and sculpted floral arrangements.',
+    url: '/uploads/IMG-20251211-WA0025.jpg',
+    title: "Pastel Balloon & Light-Up 'ONE' Stage",
+    category: 'Birthdays',
+    description: 'Cheerful first birthday balloon arch with glowing letters and teddy cutouts.',
   },
   {
-    url: '/uploads/real/real-red-rose-gold-arch-stage.jpg',
-    title: 'Illuminated Gold Arch & Crimson Rose Stage',
-    category: 'Engagement & Reception',
-    description: 'Glowing golden LED arches wrapped in lush crimson roses and warm crystal chandeliers.',
+    url: '/uploads/IMG-20260124-WA0037.jpg',
+    title: 'Bright Yellow Marigold Haldi Wall',
+    category: 'Haldi & Mehendi',
+    description: 'Traditional yellow genda phool curtains bordered with fresh green leaves.',
   },
   {
-    url: '/uploads/real/real-crystal-drape-aisle.jpg',
-    title: 'Crystal Chandelier & Ivory Drape Aisle',
-    category: 'Floral Walkway',
-    description: 'Suspended crystal chandeliers beneath flowing white drapes and dense botanical garlands.',
+    url: '/uploads/IMG-20260124-WA0020.jpg',
+    title: 'Simple White Pleats & Floral Ring Stage',
+    category: 'Engagements',
+    description: 'Clean white pleated backdrop with a fresh green-and-white floral ring and couple sofa.',
   },
   {
-    url: '/uploads/real/real-ivory-arch-lawn-stage.jpg',
-    title: 'Ivory Botanical Arch Lawn Stage',
-    category: 'Outdoor Reception',
-    description: 'Expansive white-and-ivory architectural arch stage styled on a manicured garden lawn.',
+    url: '/uploads/IMG_20260125_090110.jpg',
+    title: 'Golden Cradle & Lotus Naming Stage',
+    category: 'Baby Showers',
+    description: 'Traditional baby cradle set softly in front of pastel lotus printed curtains.',
   },
   {
-    url: '/uploads/real/real-sparkler-couple-reception-stage.jpg',
-    title: 'Grand Sparkler Couple Reception Stage',
-    category: 'Signature Reception',
-    description: 'Chandelier-lit white arched stage framed with greenery, floral urns and cold-sparkler entry.',
+    url: '/uploads/real/real-night-chandelier-corridor.jpg',
+    title: 'Evening Chandelier Entrance Walkway',
+    category: 'VIP Events',
+    description: 'Warm white draped entrance path lit softly by hanging crystal chandeliers.',
   },
   {
-    url: '/uploads/real/real-lotus-grand-stage.jpg',
-    title: 'Grand Ivory Lotus Floral Stage',
-    category: 'Wedding Stage',
-    description: 'Sculpted multi-petal lotus centerpiece flanked by cascading pink and ivory florals.',
-  },
-  {
-    url: '/uploads/real/real-red-rose-led-night-stage.jpg',
-    title: 'Twilight Red Rose & Velvet Royal Sofa Stage',
-    category: 'Evening Reception',
-    description: 'Carved velvet royal loveseat beneath illuminated halo arches and lush rose garlands.',
-  },
-  {
-    url: '/uploads/real/real-white-monogram-arch-stage.jpg',
-    title: 'Pure White Monogram Arched Stage',
-    category: 'Reception Architecture',
-    description: 'Crisp minimalist white arches with chandelier alcoves and cascading floral table skirt.',
-  },
-  {
-    url: '/uploads/real/real-pastel-geometric-stage.jpg',
-    title: 'Pastel Geometric & Gold-Crest Stage',
-    category: 'Engagement Stage',
-    description: 'Layered geometric backdrop with pastel floral pillars, golden cages and velvet seating.',
-  },
-  {
-    url: '/uploads/real/real-wooden-slatted-garden-stage.jpg',
-    title: 'Botanical Wooden Slatted Garden Stage',
-    category: 'Outdoor Ceremony',
-    description: 'Warm timber columns, fairy-light canopy, rattan lanterns and organic pampas florals.',
-  },
-  {
-    url: '/uploads/real/real-marble-floral-stage.jpg',
-    title: 'Marble Panel & White Floral Stage',
-    category: 'Modern Reception',
-    description: 'Angled marble-vein backdrop accented with asymmetric white rose clusters and spotlights.',
-  },
-  {
-    url: '/uploads/real/real-chandelier-walkway.jpg',
-    title: 'Red Carpet & Chandelier Drape Walkway',
-    category: 'Entrance Architecture',
-    description: 'Grand red-carpet corridor framed by sheer white drapes, greenery and crystal chandeliers.',
-  },
-  {
-    url: '/uploads/real/real-led-arch-reception-stage.jpg',
-    title: 'Midnight & Gold LED Arch Stage',
-    category: 'Reception Stage',
-    description: 'Modern black drape backdrop with glowing golden arches, floral wreath & royal sofa.',
-  },
-  {
-    url: '/uploads/real/real-floral-mandap-portrait.jpg',
-    title: 'Traditional Banana Leaf & Rose Mandap',
-    category: 'Wedding Mandap',
-    description: 'Handcrafted wedding mandap adorned with fresh banana leaves, brass urlis and pink floral drops.',
+    url: '/uploads/IMG_20261024_113621.jpg',
+    title: 'Gold & White Round-Table Hall Setup',
+    category: 'Corporate Parties',
+    description: 'Neat round dining tables facing a clean red stage platform in the ballroom.',
   },
   {
     url: '/uploads/real/real-ganpati-altar.jpg',
-    title: 'Heritage Carved Ganpati Pooja Altar',
-    category: 'Ceremonial Altar',
-    description: 'Traditional carved wooden backdrop with mogra garlands, yellow orchids and brass samai.',
+    title: 'Carved Wooden Ganpati & Pooja Altar',
+    category: 'Festival Decor',
+    description: 'Carved wood backdrop decorated with banana leaves, mogra flowers and brass lamps.',
+  },
+  {
+    url: '/uploads/real/real-palace-jali-ivory-stage.jpg',
+    title: 'Cream Carved Jali Wedding Stage',
+    category: 'Weddings',
+    description: 'Warm cream carved arches with soft golden lighting and flower stands.',
+  },
+  {
+    url: '/uploads/IMG-20251211-WA0020.jpg',
+    title: 'Pink & Gold Shimmer Balloon Stage',
+    category: 'Birthdays',
+    description: 'Sparkly backdrop framed with bright pink, purple and gold balloons.',
+  },
+  {
+    url: '/uploads/IMG-20260414-WA0019.jpg',
+    title: 'Yellow Floral Ring Haldi Seat',
+    category: 'Haldi & Mehendi',
+    description: 'Round yellow-and-white flower ring backdrop with brass bells and yellow cushions.',
+  },
+  {
+    url: '/uploads/IMG-20260307-WA0010.jpg',
+    title: 'Clean White Arch Engagement Stage',
+    category: 'Engagements',
+    description: 'Simple white arched stage trimmed lightly with pink and yellow blooms.',
+  },
+  {
+    url: '/uploads/real/real-lotus-grand-stage.jpg',
+    title: 'Ivory Lotus & Blush Floral Stage',
+    category: 'Baby Showers',
+    description: 'Hand-crafted ivory lotus centerpiece framed with blush floral garlands.',
+  },
+  {
+    url: '/uploads/IMG-20251208-WA0020.jpg',
+    title: 'Reflective Mirror Walkway & Chandeliers',
+    category: 'VIP Events',
+    description: 'Clean mirror aisle floor leading beneath overhead chandeliers.',
+  },
+  {
+    url: '/uploads/real/real-floral-mandap-portrait.jpg',
+    title: 'Banana Leaf & Rose Morning Mandap',
+    category: 'Weddings',
+    description: 'Traditional wedding mandap adorned with green banana leaves and pink roses.',
+  },
+  {
+    url: '/uploads/IMG_20260425_183350.jpg',
+    title: 'Cream Balloon 25th Celebration Stage',
+    category: 'Birthdays',
+    description: 'Soft golden curtains decorated with cream and pearl balloons for milestone parties.',
+  },
+  {
+    url: '/uploads/IMG-20260414-WA0016.jpg',
+    title: 'Yellow Haldi Frame & Marigold Platters',
+    category: 'Haldi & Mehendi',
+    description: 'Bright yellow haldi corner with marigold floor bowls and traditional signage.',
+  },
+  {
+    url: '/uploads/IMG_20260513_115331.jpg',
+    title: 'Colourful Festive Courtyard Canopy',
+    category: 'Festival Decor',
+    description: 'Cheerful pink, yellow, green and blue pleated shade drapes over a courtyard.',
+  },
+  {
+    url: '/uploads/real/real-wooden-slatted-garden-stage.jpg',
+    title: 'Garden Wooden Slats & Fairy Lights',
+    category: 'Haldi & Mehendi',
+    description: 'Warm garden sangeet and mehendi setup with hanging string bulbs.',
   },
   {
     url: '/uploads/real/real-mogra-entrance-gate.jpg',
-    title: 'Traditional Mogra & Rustic Door Gate',
-    category: 'Welcome Gate',
-    description: 'Fragrant jasmine mogra strands and antique wooden doors welcoming wedding guests.',
-  },
-  {
-    url: '/uploads/real/real-sunset-lawn-seating.jpg',
-    title: 'Twilight Lawn Seating & Truss Lighting',
-    category: 'Outdoor Wedding',
-    description: 'Expansive outdoor lawn arrangement with red carpet aisle, white sofas and truss lighting.',
-  },
-  {
-    url: '/uploads/real/real-gold-canopy-pavilion.jpg',
-    title: 'Gold & White Scalloped Mandap Pavilion',
-    category: 'Event Canopy',
-    description: 'Sunlit outdoor pavilion draped in champagne gold pleats with coordinated guest seating.',
-  },
-  {
-    url: '/uploads/real/real-ceremony-aisle-sofas.jpg',
-    title: 'Grand Ceremony Aisle & Sofa Seating',
-    category: 'Ceremony Layout',
-    description: 'Symmetrical white-and-gold chair rows and lounge sofas flanking the patterned carpet aisle.',
-  },
-  {
-    url: '/uploads/real/real-banquet-lawn-dining.jpg',
-    title: 'Banquet Seating & Palm Lawn Hospitality',
-    category: 'Dining & Seating',
-    description: 'Curated outdoor dining buffet counters and draped guest seating beneath coconut palms.',
-  },
-  {
-    url: '/uploads/real/real-gold-drape-guest-pavilion.jpg',
-    title: 'Gold-Draped Guest Pavilion & Stage',
-    category: 'Guest Hospitality',
-    description: 'Shaded gold-valance mandap seating with audio-visual truss and ceremonial lawn setup.',
+    title: 'Mogra Garlands & Wooden Entrance Gate',
+    category: 'Weddings',
+    description: 'Fresh jasmine strings draped over rustic wooden wedding entrance doors.',
   },
 ];
 
@@ -193,9 +175,9 @@ const SEED_TO_REAL_MAP = {
   '/uploads/seed/floral-entrance-arch.jpg': '/uploads/real/real-crystal-drape-aisle.jpg',
   '/uploads/seed/ganpati-festival-mandap.jpg': '/uploads/real/real-ganpati-altar.jpg',
   '/uploads/seed/corporate-gala-decor.jpg': '/uploads/real/real-ivory-arch-lawn-stage.jpg',
-  '/uploads/seed/haldi-marigold-courtyard.jpg': '/uploads/real/real-floral-mandap-portrait.jpg',
+  '/uploads/seed/haldi-marigold-courtyard.jpg': '/uploads/IMG-20260124-WA0037.jpg',
   '/uploads/seed/mehendi-lounge-setup.jpg': '/uploads/real/real-wooden-slatted-garden-stage.jpg',
-  '/uploads/seed/engagement-floral-stage.jpg': '/uploads/real/real-red-rose-gold-arch-stage.jpg',
+  '/uploads/seed/engagement-floral-stage.jpg': '/uploads/IMG-20260124-WA0020.jpg',
 };
 
 function preferRealUrl(url, fallbackIndex = 0) {
@@ -247,53 +229,55 @@ export default function HomePage() {
   const testimonials = data?.testimonials || [];
   const gallery = data?.gallery || [];
 
-  // Build rich deduplicated pool leading with real uploaded event photography + custom CMS uploads
+  // Build balanced showcase pool interleaved across all event categories
   const showcaseImages = useMemo(() => {
     const map = new Map();
-    const pushItem = (url, title, category, description) => {
+    const byCat = new Map();
+
+    const addBucket = (url, title, category, description) => {
       if (!url || typeof url !== 'string') return;
       const key = url.trim();
-      if (!key || map.has(key)) return;
-      map.set(key, {
+      if (!key || map.has(key) || key.startsWith('/uploads/seed/')) return;
+      const cat = category || 'Setups';
+      const entry = {
         url: key,
         imageUrl: key,
         title: title || 'New Hanuman Decorators',
-        category: category || 'Luxury Decor',
+        category: cat,
         description: description || '',
-      });
+      };
+      map.set(key, entry);
+      if (!byCat.has(cat)) byCat.set(cat, []);
+      byCat.get(cat).push(entry);
     };
 
-    // Custom owner uploads from CMS come first (anything not /uploads/seed/)
-    gallery.forEach((g) => {
-      if (g.imageUrl && !g.imageUrl.startsWith('/uploads/seed/')) {
-        pushItem(g.imageUrl, g.title, g.category, g.description);
-      }
-    });
-    projects.forEach((p) => {
-      if (p.coverImageUrl && !p.coverImageUrl.startsWith('/uploads/seed/')) {
-        pushItem(p.coverImageUrl, p.title, p.category, p.location);
-      }
-      const extraImgs = p.images || p.galleryImages || [];
-      extraImgs.forEach((entry, i) => {
-        const imgUrl = typeof entry === 'string' ? entry : entry?.url;
-        if (imgUrl && !imgUrl.startsWith('/uploads/seed/')) {
-          pushItem(imgUrl, entry?.caption || `${p.title} • View ${i + 1}`, p.category, p.location);
-        }
-      });
-    });
-
-    // Real curated celebration photos
+    // Lead with curated highlights spanning every category
     CURATED_REAL_PORTRAITS.forEach((item) =>
-      pushItem(item.url, item.title, item.category, item.description)
+      addBucket(item.url, item.title, item.category, item.description)
     );
+    projects.forEach((p) => addBucket(p.coverImageUrl, p.title, p.category, p.location));
+    services.forEach((s) => addBucket(s.coverImageUrl, s.title, s.category, s.shortDescription));
+    gallery.forEach((g) => addBucket(g.imageUrl, g.title, g.category, g.description));
 
-    services.forEach((s) => pushItem(s.coverImageUrl, s.title, s.category, s.shortDescription));
-    (content.instagramImages || []).forEach((img) =>
-      pushItem(img.url, img.caption, 'Social Journal', '')
-    );
+    // Round-robin interleave across buckets so scroll ribbons display balanced variety
+    const buckets = Array.from(byCat.values());
+    const result = [];
+    let round = 0;
+    while (result.length < 32) {
+      let pushed = false;
+      for (const bucket of buckets) {
+        if (round < bucket.length) {
+          result.push(bucket[round]);
+          pushed = true;
+          if (result.length >= 32) break;
+        }
+      }
+      if (!pushed) break;
+      round += 1;
+    }
 
-    return Array.from(map.values());
-  }, [gallery, projects, services, content.instagramImages]);
+    return result;
+  }, [gallery, projects, services]);
 
   // Curated portrait options for the Intro "The Atelier" interactive portrait showcase
   const atelierPortraits = useMemo(() => {
@@ -429,21 +413,21 @@ export default function HomePage() {
             {/* Perfect Layered Portrait Showcase Section */}
             <section
               id="after-hero"
-              className="relative py-20 lg:py-28 bg-[#F8F5EF] overflow-hidden"
+              className="relative py-16 sm:py-20 lg:py-28 bg-[#F8F5EF] overflow-hidden"
             >
               {/* Ambient Bokeh Orbs behind glass portrait badges */}
               <div className="pointer-events-none absolute top-16 -left-20 w-96 h-96 rounded-full bg-[#C5A15B]/20 blur-[130px]" />
               <div className="pointer-events-none absolute bottom-10 right-0 w-96 h-96 rounded-full bg-[#D9A7A5]/25 blur-[130px]" />
 
-              <div className="editorial-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              <div className="editorial-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
                 {/* Left: Layered Dual Portrait Composition with Glassmorphism Frame */}
-                <div className="lg:col-span-6 relative pb-10 sm:pb-12">
-                  <div className="relative max-w-[500px] mx-auto lg:mx-0">
+                <div className="lg:col-span-6 relative pb-8 sm:pb-12">
+                  <div className="relative max-w-[340px] sm:max-w-[460px] lg:max-w-[500px] mx-auto lg:mx-0">
                     {/* Ornamental Gold Halo */}
                     <div className="hidden sm:block absolute -top-5 -left-5 right-8 bottom-8 rounded-t-[200px] rounded-b-3xl border border-[#C5A15B]/60 pointer-events-none" />
 
                     {/* Master Arched Portrait */}
-                    <RevealImage className="relative aspect-[3/4] rounded-t-[190px] rounded-b-3xl shadow-editorial border border-[#C5A15B]/50">
+                    <RevealImage className="relative aspect-[3/4] rounded-t-[140px] sm:rounded-t-[190px] rounded-b-3xl shadow-editorial border border-[#C5A15B]/50">
                       <ScaleParallaxImage className="w-full h-[112%] -mt-[6%]" startScale={1.1} yShift={18}>
                         <AnimatePresence mode="wait">
                           <motion.div
@@ -469,7 +453,7 @@ export default function HomePage() {
                         type="button"
                         onClick={() => openLightboxByUrl(activePortrait?.url)}
                         aria-label="Expand portrait"
-                        className="glass-pill absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center text-[#F8F5EF] hover:scale-110 transition-transform"
+                        className="glass-pill absolute top-5 right-5 sm:top-6 sm:right-6 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#F8F5EF] hover:scale-110 transition-transform"
                       >
                         <Expand className="w-4 h-4 text-[#E8D7B5]" />
                       </button>
@@ -479,9 +463,9 @@ export default function HomePage() {
                     <ScrollTiltCard
                       initialRotate={4}
                       initialY={40}
-                      className="hidden sm:block absolute -bottom-6 -right-6 md:-right-10 w-44 md:w-52 z-20"
+                      className="absolute -bottom-5 -right-2 sm:-bottom-6 sm:-right-6 md:-right-10 w-28 sm:w-44 md:w-52 z-20"
                     >
-                      <ParallaxFrame offset={-20} className="rounded-2xl glass-ivory p-2">
+                      <ParallaxFrame offset={-20} className="rounded-2xl glass-ivory p-1.5 sm:p-2">
                         <button
                           type="button"
                           onClick={() => openLightboxByUrl(secondaryAtelierPortrait?.url)}
@@ -494,30 +478,30 @@ export default function HomePage() {
                             width={600}
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/75 via-transparent to-transparent" />
-                          <span className="absolute bottom-2.5 left-3 right-3 text-left text-[10px] uppercase tracking-[0.18em] text-[#E8D7B5] font-medium line-clamp-1">
-                            {secondaryAtelierPortrait?.category || 'Bespoke Detail'}
+                          <span className="absolute bottom-2 left-2.5 right-2.5 text-left text-[8px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E8D7B5] font-medium line-clamp-1">
+                            {secondaryAtelierPortrait?.category || 'Highlight'}
                           </span>
                         </button>
                       </ParallaxFrame>
                     </ScrollTiltCard>
 
                     {/* Floating Glassmorphism Signature Card */}
-                    <div className="glass-ivory absolute bottom-4 left-4 sm:bottom-6 sm:-left-6 z-20 px-5 py-4 rounded-2xl max-w-[260px]">
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#A98748] font-semibold">
+                    <div className="glass-ivory absolute bottom-3 left-3 sm:bottom-6 sm:-left-6 z-20 px-3.5 py-2.5 sm:px-5 sm:py-4 rounded-2xl max-w-[195px] sm:max-w-[260px]">
+                      <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#A98748] font-semibold">
                         {settings?.marathiName || 'न्यू हनुमान डेकोरेटर्स'}
                       </p>
-                      <p className="font-display text-lg text-[#4A1026] leading-snug mt-0.5 line-clamp-1">
-                        {activePortrait?.title || 'Architectural Floral Craft'}
+                      <p className="font-display text-sm sm:text-lg text-[#4A1026] leading-snug mt-0.5 line-clamp-1">
+                        {activePortrait?.title || 'Clean Floral Setup'}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Right: Editorial Copy + Interactive Portrait Selector */}
+                {/* Right: Simple Copy + Interactive Preview Selector */}
                 <div className="lg:col-span-6 space-y-6">
                   <SectionHeader
-                    eyebrow={content.introEyebrow || 'THE ATELIER'}
-                    title={content.introHeading || 'Creating Experiences Beyond Imagination.'}
+                    eyebrow={content.introEyebrow || 'ABOUT US'}
+                    title={content.introHeading || 'Thoughtful Decor, Done Simply & Well.'}
                   />
                   <RevealBlock
                     delay={0.1}
@@ -527,19 +511,19 @@ export default function HomePage() {
                     {content.introParagraph2 && <p>{content.introParagraph2}</p>}
                   </RevealBlock>
 
-                  {/* Interactive Portrait Strip */}
+                  {/* Interactive Preview Strip */}
                   {atelierPortraits.length > 1 && (
                     <RevealBlock delay={0.15} className="pt-2">
                       <p className="text-[10px] uppercase tracking-[0.22em] text-[#A98748] font-semibold mb-3">
-                        Atelier Portrait Preview
+                        Setup Previews
                       </p>
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                         {atelierPortraits.map((item, idx) => (
                           <button
                             key={item.url}
                             type="button"
                             onClick={() => setActivePortraitIdx(idx)}
-                            className={`group relative w-14 h-16 sm:w-16 sm:h-20 rounded-xl overflow-hidden border transition-all duration-300 ${
+                            className={`group relative w-12 h-14 sm:w-16 sm:h-20 rounded-xl overflow-hidden border transition-all duration-300 ${
                               activePortraitIdx === idx
                                 ? 'border-[#4A1026] ring-2 ring-[#C5A15B] scale-105 shadow-gold'
                                 : 'border-[#E8D7B5] opacity-70 hover:opacity-100'
@@ -557,19 +541,19 @@ export default function HomePage() {
                     </RevealBlock>
                   )}
 
-                  <RevealBlock delay={0.2} className="pt-3 flex flex-wrap items-center gap-5">
+                  <RevealBlock delay={0.2} className="pt-3 flex flex-wrap items-center gap-3.5 sm:gap-5">
                     <Link
                       to={content.introCtaLink || '/about'}
-                      className="inline-flex items-center gap-3 bg-[#4A1026] text-[#F8F5EF] px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#681C35] transition-colors shadow-editorial"
+                      className="inline-flex items-center gap-3 bg-[#4A1026] text-[#F8F5EF] px-6 sm:px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#681C35] transition-colors shadow-editorial"
                     >
-                      <span>{content.introCtaText || 'Learn More'}</span>
+                      <span>{content.introCtaText || 'Read Our Story'}</span>
                       <ArrowRight className="w-4 h-4 text-[#C5A15B]" />
                     </Link>
                     <Link
                       to="/gallery"
-                      className="glass-pill-light px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:border-[#4A1026] transition-colors"
+                      className="glass-pill-light px-5 sm:px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold text-[#4A1026] hover:border-[#4A1026] transition-colors"
                     >
-                      Browse Full Gallery
+                      See All Photos
                     </Link>
                   </RevealBlock>
                 </div>
@@ -588,36 +572,36 @@ export default function HomePage() {
         return (
           <section
             key="services"
-            className="relative py-20 lg:py-28 bg-[#F8F5EF] border-b border-[#E8D7B5]/80 overflow-hidden"
+            className="relative py-16 sm:py-20 lg:py-28 bg-[#F8F5EF] border-b border-[#E8D7B5]/80 overflow-hidden"
           >
             {/* Ambient Orbs for Frosted Glass Service Cards */}
             <div className="pointer-events-none absolute top-24 right-0 w-96 h-96 rounded-full bg-[#C5A15B]/20 blur-[130px]" />
             <div className="pointer-events-none absolute bottom-12 -left-16 w-80 h-80 rounded-full bg-[#681C35]/12 blur-[120px]" />
 
             <div className="editorial-container relative z-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 sm:mb-8">
                 <SectionHeader
-                  eyebrow={content.servicesEyebrow || 'CURATED EXPERTISE'}
-                  title={content.servicesHeading || 'Signature Decoration Services'}
+                  eyebrow={content.servicesEyebrow || 'WHAT WE DO'}
+                  title={content.servicesHeading || 'Our Decoration Services'}
                   subtitle={content.servicesSubtitle}
                 />
                 <Link
                   to="/services"
-                  className="glass-pill-light inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:bg-[#4A1026] hover:text-[#F8F5EF] transition-all shrink-0"
+                  className="glass-pill-light self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:bg-[#4A1026] hover:text-[#F8F5EF] transition-all shrink-0"
                 >
-                  <span>Explore All {services.length || 9} Services</span>
+                  <span>All {services.length || 8} Services</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
 
-              {/* Celebration Category Pills */}
-              <div className="flex flex-wrap gap-2 mb-10">
+              {/* Celebration Category Pills (Horizontally swipeable on mobile) */}
+              <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 gap-2 mb-8 sm:mb-10">
                 {serviceCategories.map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setActiveServiceCat(cat)}
-                    className={`px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
+                    className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
                       activeServiceCat === cat
                         ? 'bg-[#4A1026] text-[#E8D7B5] shadow-editorial border border-[#4A1026]'
                         : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'
@@ -630,7 +614,7 @@ export default function HomePage() {
 
               <StaggerRevealGrid
                 key={activeServiceCat}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
               >
                 {featuredServices.map((srv, idx) => (
                   <div key={srv._id} className="stagger-item">
@@ -650,7 +634,7 @@ export default function HomePage() {
                           {srv.category}
                         </div>
                       </div>
-                      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                      <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                         <div>
                           <h3 className="font-display text-2xl text-[#4A1026] group-hover:text-[#681C35] transition-colors">
                             {srv.title}
@@ -660,7 +644,7 @@ export default function HomePage() {
                           </p>
                         </div>
                         <div className="mt-6 pt-4 border-t border-[#C5A15B]/30 flex items-center justify-between text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
-                          <span>View Details</span>
+                          <span>View Photos &amp; Details</span>
                           <ArrowRight className="w-4 h-4 text-[#C5A15B] transition-transform duration-300 group-hover:translate-x-1.5" />
                         </div>
                       </div>
@@ -675,23 +659,23 @@ export default function HomePage() {
       case 'projects':
         return (
           <div key="projects">
-            <section className="relative py-20 lg:py-28 bg-[#FDFBF7] overflow-hidden">
+            <section className="relative py-16 sm:py-20 lg:py-28 bg-[#FDFBF7] overflow-hidden">
               <div className="pointer-events-none absolute top-16 left-1/4 w-96 h-96 rounded-full bg-[#E8D7B5]/40 blur-[130px]" />
 
               <div className="editorial-container relative z-10">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-12">
                   <SectionHeader
-                    eyebrow={content.projectsEyebrow || 'PORTFOLIO ARCHIVE'}
-                    title={content.projectsHeading || 'Featured Celebrations'}
+                    eyebrow={content.projectsEyebrow || 'RECENT SETUPS'}
+                    title={content.projectsHeading || 'Featured Event Setups'}
                     subtitle={content.projectsSubtitle}
                   />
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 gap-2">
                     {projectCategories.map((cat) => (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => setActiveProjectCat(cat)}
-                        className={`px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
+                        className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
                           activeProjectCat === cat
                             ? 'bg-[#4A1026] text-[#E8D7B5] shadow-editorial border border-[#4A1026]'
                             : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'
@@ -703,7 +687,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Asymmetrical Editorial Portfolio Grid with Frosted Glass Caption Overlays */}
+                {/* Asymmetrical Portfolio Grid with Frosted Glass Caption Overlays */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                   {filteredProjects.map((project, idx) => {
                     const spanClass =
@@ -760,7 +744,7 @@ export default function HomePage() {
                     to="/projects"
                     className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-[#4A1026] text-[#4A1026] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#4A1026] hover:text-[#E8D7B5] transition-colors"
                   >
-                    <span>View Complete Portfolio</span>
+                    <span>See All Event Work</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -779,7 +763,7 @@ export default function HomePage() {
         return (
           <section
             key="whyChoose"
-            className="relative py-20 lg:py-28 bg-[#F3EBDD]/75 border-t border-[#E8D7B5]/80 overflow-hidden"
+            className="relative py-14 sm:py-20 lg:py-28 bg-[#F3EBDD]/75 border-t border-[#E8D7B5]/80 overflow-hidden"
           >
             {/* Ambient Orbs to bring glassmorphism cards alive */}
             <div className="pointer-events-none absolute top-10 left-12 w-80 h-80 rounded-full bg-[#C5A15B]/25 blur-[120px]" />
@@ -793,21 +777,21 @@ export default function HomePage() {
                 centered
               />
 
-              <StaggerRevealGrid className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <StaggerRevealGrid className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {(content.whyChooseItems || []).map((item, idx) => {
                   const IconComp = LucideIcons[item.icon] || Sparkles;
                   return (
                     <div
                       key={item._id || idx}
-                      className="stagger-item glass-ivory rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5"
+                      className="stagger-item glass-ivory rounded-2xl p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1.5"
                     >
-                      <div className="w-12 h-12 rounded-xl border border-[#C5A15B]/55 bg-[#FDFBF7]/80 flex items-center justify-center text-[#4A1026] mb-5 shadow-sm">
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[#C5A15B]/55 bg-[#FDFBF7]/80 flex items-center justify-center text-[#4A1026] mb-4 sm:mb-5 shadow-sm">
                         <IconComp className="w-5 h-5 text-[#A98748]" />
                       </div>
-                      <h3 className="font-display text-2xl text-[#4A1026] font-medium">
+                      <h3 className="font-display text-xl sm:text-2xl text-[#4A1026] font-medium">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-sm text-[#171514]/75 leading-relaxed">
+                      <p className="mt-2 text-sm text-[#171514]/75 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -824,25 +808,25 @@ export default function HomePage() {
         return (
           <section
             key="stats"
-            className="relative py-16 lg:py-20 bg-gradient-to-r from-[#F3EBDD] via-[#F8F5EF] to-[#F3EBDD] border-y border-[#C5A15B]/45 overflow-hidden"
+            className="relative py-12 sm:py-16 lg:py-20 bg-gradient-to-r from-[#F3EBDD] via-[#F8F5EF] to-[#F3EBDD] border-y border-[#C5A15B]/45 overflow-hidden"
           >
             <div className="pointer-events-none absolute inset-0 flex justify-center">
               <div className="w-[40rem] h-40 bg-[#C5A15B]/20 blur-[90px]" />
             </div>
             <div className="editorial-container relative z-10">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
                 {statsList.map((stat, idx) => (
                   <RevealBlock
                     key={stat._id || idx}
                     delay={idx * 0.07}
-                    className="glass-ivory rounded-2xl py-6 px-4 space-y-2"
+                    className="glass-ivory rounded-2xl py-5 px-3 sm:py-6 sm:px-4 space-y-1.5 sm:space-y-2"
                   >
                     <AnimatedCounter
                       target={stat.value}
                       suffix={stat.suffix || '+'}
                       isPlaceholder={stat.isPlaceholder}
                     />
-                    <p className="text-xs uppercase tracking-[0.22em] text-[#681C35] font-semibold">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#681C35] font-semibold">
                       {stat.label}
                     </p>
                   </RevealBlock>
@@ -864,7 +848,7 @@ export default function HomePage() {
           <section
             id="testimonials"
             key="testimonials"
-            className="relative py-20 lg:py-28 bg-[#220611] text-[#F8F5EF] overflow-hidden"
+            className="relative py-14 sm:py-20 lg:py-28 bg-[#220611] text-[#F8F5EF] overflow-hidden"
           >
             {/* Atmospheric Blurred Floral Backdrop for Luminous Glassmorphism */}
             <div className="pointer-events-none absolute inset-0 opacity-30">
@@ -880,7 +864,7 @@ export default function HomePage() {
             <div className="pointer-events-none absolute bottom-10 right-10 w-96 h-96 rounded-full bg-[#D9A7A5]/18 blur-[130px]" />
 
             <div className="editorial-container relative z-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
                 <SectionHeader
                   eyebrow={content.testimonialsEyebrow || 'CLIENT REFLECTIONS'}
                   title={content.testimonialsHeading || 'Words of Appreciation'}
@@ -894,7 +878,7 @@ export default function HomePage() {
                       ref={testimonialPrevRef}
                       type="button"
                       aria-label="Previous testimonial"
-                      className="glass-pill w-11 h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+                      className="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
@@ -902,7 +886,7 @@ export default function HomePage() {
                       ref={testimonialNextRef}
                       type="button"
                       aria-label="Next testimonial"
-                      className="glass-pill w-11 h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+                      className="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
@@ -913,11 +897,11 @@ export default function HomePage() {
               {testimonials.length > 0 ? (
                 <Swiper
                   modules={[Autoplay, Pagination, Navigation]}
-                  spaceBetween={24}
+                  spaceBetween={20}
                   slidesPerView={1}
                   breakpoints={{
-                    768: { slidesPerView: 2 },
-                    1200: { slidesPerView: testimonials.length >= 3 ? 3 : 2 },
+                    768: { slidesPerView: 2, spaceBetween: 24 },
+                    1200: { slidesPerView: testimonials.length >= 3 ? 3 : 2, spaceBetween: 24 },
                   }}
                   autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
                   pagination={{ clickable: true }}
@@ -929,7 +913,7 @@ export default function HomePage() {
                     prevEl: testimonialPrevRef.current,
                     nextEl: testimonialNextRef.current,
                   }}
-                  className="pb-14"
+                  className="pb-12 sm:pb-14"
                 >
                   {testimonials.map((t, idx) => {
                     const fallbackPortrait =
@@ -938,9 +922,9 @@ export default function HomePage() {
 
                     return (
                       <SwiperSlide key={t._id} className="h-auto">
-                        <div className="glass-burgundy rounded-2xl p-7 sm:p-8 h-full flex flex-col justify-between transition-transform duration-500 hover:-translate-y-1">
+                        <div className="glass-burgundy rounded-2xl p-6 sm:p-8 h-full flex flex-col justify-between transition-transform duration-500 hover:-translate-y-1">
                           <div>
-                            <div className="flex items-center justify-between gap-4 mb-5">
+                            <div className="flex items-center justify-between gap-4 mb-4 sm:mb-5">
                               <div className="flex items-center gap-1">
                                 {Array.from({ length: t.rating || 5 }).map((_, i) => (
                                   <Star
@@ -951,18 +935,18 @@ export default function HomePage() {
                               </div>
                               <Quote className="w-6 h-6 text-[#C5A15B]/50" />
                             </div>
-                            <p className="font-display text-xl sm:text-2xl italic text-[#F8F5EF] leading-relaxed">
+                            <p className="font-display text-lg sm:text-2xl italic text-[#F8F5EF] leading-relaxed">
                               “{t.review}”
                             </p>
                           </div>
 
-                          <div className="mt-7 pt-5 border-t border-[#E8D7B5]/20 flex items-center gap-4">
+                          <div className="mt-6 sm:mt-7 pt-4 sm:pt-5 border-t border-[#E8D7B5]/20 flex items-center gap-4">
                             {avatarSrc && (
                               <div className="p-0.5 rounded-full border border-[#C5A15B]/75 shrink-0">
                                 <SmartImage
                                   src={avatarSrc}
                                   alt={t.customerName}
-                                  className="w-12 h-12 rounded-full"
+                                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full"
                                   width={160}
                                 />
                               </div>
@@ -986,7 +970,7 @@ export default function HomePage() {
                 /* Celebration Portrait Slider + Glassmorphism Verified Stories Panel when DB has no reviews yet */
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-5">
-                    <div className="glass-burgundy p-3 rounded-t-[170px] rounded-b-3xl max-w-[380px] mx-auto">
+                    <div className="glass-burgundy p-2.5 sm:p-3 rounded-t-[130px] sm:rounded-t-[170px] rounded-b-3xl max-w-[300px] sm:max-w-[380px] mx-auto">
                       <Swiper
                         modules={[Autoplay, EffectFade, Pagination]}
                         effect="fade"
@@ -994,7 +978,7 @@ export default function HomePage() {
                         autoplay={{ delay: 3600, disableOnInteraction: false }}
                         pagination={{ clickable: true }}
                         loop
-                        className="aspect-[3/4] rounded-t-[158px] rounded-b-2xl overflow-hidden"
+                        className="aspect-[3/4] rounded-t-[120px] sm:rounded-t-[158px] rounded-b-2xl overflow-hidden"
                       >
                         {showcaseImages.slice(0, 6).map((img, i) => (
                           <SwiperSlide key={img.url || i} className="relative">
@@ -1005,11 +989,11 @@ export default function HomePage() {
                               className="w-full h-full"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/80 via-transparent to-transparent" />
-                            <div className="glass-pill absolute bottom-9 left-4 right-4 px-4 py-2.5 rounded-xl">
+                            <div className="glass-pill absolute bottom-8 sm:bottom-9 left-3 right-3 sm:left-4 sm:right-4 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl">
                               <span className="block text-[9px] uppercase tracking-[0.22em] text-[#C5A15B]">
                                 {img.category}
                               </span>
-                              <p className="font-display text-lg text-[#F8F5EF] line-clamp-1">
+                              <p className="font-display text-base sm:text-lg text-[#F8F5EF] line-clamp-1">
                                 {img.title}
                               </p>
                             </div>
@@ -1020,40 +1004,37 @@ export default function HomePage() {
                   </div>
 
                   <div className="lg:col-span-7">
-                    <RevealBlock className="glass-burgundy rounded-2xl p-8 sm:p-10 space-y-6">
-                      <div className="flex items-center gap-1.5">
+                    <RevealBlock className="glass-burgundy rounded-2xl p-6 sm:p-10 space-y-5 sm:space-y-6">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star key={i} className="w-4 h-4 fill-[#C5A15B] text-[#C5A15B]" />
                         ))}
-                        <span className="ml-2 text-[11px] uppercase tracking-[0.22em] text-[#E8D7B5]/85">
-                          Authentic Family &amp; Host Stories
+                        <span className="sm:ml-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#E8D7B5]/85">
+                          Trusted Family Feedback
                         </span>
                       </div>
 
-                      <p className="font-display text-2xl sm:text-3xl italic text-[#F8F5EF] leading-relaxed">
-                        “Every wedding mandap, reception stage, and floral courtyard we craft is
-                        built on trust, warmth, and timeless attention to detail.”
+                      <p className="font-display text-xl sm:text-3xl italic text-[#F8F5EF] leading-relaxed">
+                        “Every wedding mandap, yellow haldi corner, birthday balloon arch, and hall stage we prepare is done with neat work and care.”
                       </p>
 
                       <p className="text-sm text-[#E8D7B5]/80 leading-relaxed max-w-2xl">
-                        New Hanuman Decorators publishes only verified client stories submitted by
-                        families and event hosts. Verified reviews added through the Studio Admin
-                        CMS appear automatically in this interactive carousel.
+                        Families and event organizers share real feedback here after their function. New reviews added from the Admin panel show up here automatically.
                       </p>
 
-                      <div className="pt-2 flex flex-wrap items-center gap-4">
+                      <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                         <a
                           href="#enquiry"
-                          className="inline-flex items-center gap-2.5 bg-[#C5A15B] text-[#171514] px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E8D7B5] transition-colors shadow-gold"
+                          className="inline-flex items-center justify-center gap-2.5 bg-[#C5A15B] text-[#171514] px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E8D7B5] transition-colors shadow-gold"
                         >
-                          <span>Plan Your Celebration</span>
+                          <span>Book With Us</span>
                           <ArrowRight className="w-4 h-4" />
                         </a>
                         <Link
                           to="/projects"
-                          className="glass-pill px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] text-[#E8D7B5] hover:border-[#C5A15B] transition-colors"
+                          className="glass-pill text-center px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] text-[#E8D7B5] hover:border-[#C5A15B] transition-colors"
                         >
-                          Explore Real Events
+                          See Our Setups
                         </Link>
                       </div>
                     </RevealBlock>
@@ -1070,23 +1051,23 @@ export default function HomePage() {
           <section
             id="enquiry"
             key="enquiry"
-            className="relative py-20 lg:py-28 bg-[#F3EBDD]/75 border-t border-[#E8D7B5] overflow-hidden"
+            className="relative py-14 sm:py-20 lg:py-28 bg-[#F3EBDD]/75 border-t border-[#E8D7B5] overflow-hidden"
           >
             {/* Ambient Orbs behind Frosted Enquiry Form */}
             <div className="pointer-events-none absolute -top-20 right-10 w-96 h-96 rounded-full bg-[#C5A15B]/22 blur-[130px]" />
             <div className="pointer-events-none absolute bottom-0 -left-16 w-80 h-80 rounded-full bg-[#681C35]/15 blur-[120px]" />
 
-            <div className="editorial-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-5 space-y-6">
+            <div className="editorial-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
+              <div className="lg:col-span-5 space-y-5 sm:space-y-6">
                 <SectionHeader
-                  eyebrow={content.enquiryEyebrow || 'PRIVATE CONSULTATION'}
-                  title={content.enquiryHeading || "Let's Create Something Unforgettable."}
+                  eyebrow={content.enquiryEyebrow || 'GET IN TOUCH'}
+                  title={content.enquiryHeading || "Let's Plan Your Event Decor."}
                   subtitle={content.enquirySubtitle}
                 />
 
-                <div className="glass-burgundy rounded-2xl text-[#F8F5EF] p-7 space-y-4">
+                <div className="glass-burgundy rounded-2xl text-[#F8F5EF] p-6 sm:p-7 space-y-4">
                   <p className="text-xs uppercase tracking-[0.22em] text-[#C5A15B]">
-                    Direct Studio Concierge
+                    Contact Us Directly
                   </p>
                   {settings?.phone && (
                     <a
@@ -1117,7 +1098,7 @@ export default function HomePage() {
                     rel="noreferrer"
                     className="inline-block mt-2 text-xs uppercase tracking-[0.2em] text-[#C5A15B] border-b border-[#C5A15B] pb-1 hover:text-[#F8F5EF]"
                   >
-                    Message Directly on WhatsApp →
+                    Chat on WhatsApp →
                   </a>
                 </div>
               </div>
@@ -1133,13 +1114,13 @@ export default function HomePage() {
         return (
           <section
             key="instagram"
-            className="relative py-20 lg:py-24 bg-[#F8F5EF] border-t border-[#E8D7B5] overflow-hidden"
+            className="relative py-14 sm:py-20 lg:py-24 bg-[#F8F5EF] border-t border-[#E8D7B5] overflow-hidden"
           >
             <div className="editorial-container">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
                 <SectionHeader
-                  eyebrow={content.instagramEyebrow || 'SOCIAL JOURNAL'}
-                  title={content.instagramHeading || 'Follow Our Creative Journey.'}
+                  eyebrow={content.instagramEyebrow || 'INSTAGRAM'}
+                  title={content.instagramHeading || 'Follow Our Recent Work.'}
                   subtitle={content.instagramSubtitle}
                 />
                 <a
@@ -1150,7 +1131,7 @@ export default function HomePage() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 bg-[#4A1026] text-[#E8D7B5] px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#681C35] transition-colors shrink-0 shadow-editorial"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#4A1026] text-[#E8D7B5] px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#681C35] transition-colors shrink-0 shadow-editorial w-full sm:w-auto"
                 >
                   <Instagram className="w-4 h-4 text-[#C5A15B]" />
                   <span>

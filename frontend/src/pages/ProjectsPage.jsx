@@ -37,9 +37,9 @@ export default function ProjectsPage() {
     <>
       <SEOHead pageKey="projects" canonicalPath="/projects" />
       <PageBanner
-        eyebrow="PORTFOLIO ARCHIVE"
-        title="Our Signature Work"
-        subtitle="Curated weddings, engagements, milestone birthdays, baby showers, corporate galas and VIP celebration environments."
+        eyebrow="OUR WORK"
+        title="Celebration Setups"
+        subtitle="Real stages, balloon birthday backdrops, yellow haldi corners, simple engagement sofas, and seating setups from our events."
         imageUrl="/uploads/real/real-crimson-arch-chandelier-stage.jpg"
       />
 
@@ -47,13 +47,13 @@ export default function ProjectsPage() {
         <div className="pointer-events-none absolute top-20 left-10 w-96 h-96 rounded-full bg-[#C5A15B]/18 blur-[130px]" />
 
         <div className="editorial-container relative z-10">
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+          <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 sm:justify-center gap-2.5 mb-10 sm:mb-12">
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] transition-all duration-300 ${
+                className={`shrink-0 whitespace-nowrap px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] transition-all duration-300 ${
                   category === cat
                     ? 'bg-[#4A1026] text-[#E8D7B5] border border-[#4A1026] shadow-editorial'
                     : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'

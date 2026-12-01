@@ -18,3 +18,5 @@ frontend/dist/
 backend/uploads/*
 !backend/uploads/seed/
 !backend/uploads/real/
+frontend/public/uploads/*.mp4
+

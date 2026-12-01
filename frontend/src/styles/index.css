@@ -5,13 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     background-color: #F8F5EF;
     color: #171514;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #F8F5EF;
     color: #171514;
   }
@@ -23,7 +24,16 @@
 
 @layer utilities {
   .editorial-container {
-    @apply mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   .gold-hairline {

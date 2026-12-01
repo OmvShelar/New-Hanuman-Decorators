@@ -11,12 +11,12 @@ export default function Footer() {
   const quickLinks = (navigation || []).filter((n) => !n.isCta && n.isVisible !== false).slice(0, 6);
 
   const signatureServices = [
-    { label: 'Weddings & Royal Mandaps', path: '/services/royal-wedding-mandap-stage-architecture' },
-    { label: 'Engagements & Couple Lounges', path: '/services/engagement-ring-ceremony-couple-lounge' },
-    { label: 'Birthdays & Milestones', path: '/services/bespoke-birthday-party-milestone-styling' },
-    { label: 'Baby Showers & Naming', path: '/services/baby-shower-naming-ceremony-decor' },
-    { label: 'Corporate Parties & Galas', path: '/services/corporate-parties-galas-brand-launches' },
-    { label: 'VIP Events & Special Entries', path: '/services/vip-events-private-soirees-special-entries' },
+    { label: 'Weddings & Mandaps', path: '/services/royal-wedding-mandap-stage-architecture' },
+    { label: 'Simple Engagements', path: '/services/engagement-ring-ceremony-couple-lounge' },
+    { label: 'Balloon Birthdays', path: '/services/bespoke-birthday-party-milestone-styling' },
+    { label: 'Yellow Haldi & Mehendi', path: '/services/haldi-mehendi-garden-sangeet-lounges' },
+    { label: 'Baby Showers & Cradles', path: '/services/baby-shower-naming-ceremony-decor' },
+    { label: 'Corporate & VIP Setups', path: '/services/corporate-parties-galas-brand-launches' },
   ];
 
   return (
@@ -30,7 +30,7 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-[#E8D7B5]/85 max-w-sm">
               {settings?.shortDescription ||
-                'Crafting royal Indian wedding mandaps, opulent reception stages, and unforgettable floral celebrations with timeless craftsmanship.'}
+                'Clean, warm decoration for weddings, yellow haldi, balloon birthdays, engagements, baby showers, and family functions in Kolhapur.'}
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -109,7 +109,7 @@ export default function Footer() {
           {/* Signature Services */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="font-display text-lg tracking-wider uppercase text-[#C5A15B]">
-              Celebration Categories
+              Categories
             </h3>
             <ul className="space-y-2.5 text-sm text-[#E8D7B5]/80">
               {signatureServices.map((srv) => (
@@ -128,7 +128,7 @@ export default function Footer() {
           {/* Contact Information */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="font-display text-lg tracking-wider uppercase text-[#C5A15B]">
-              Design Studio
+              Contact Us
             </h3>
             <div className="space-y-3 text-sm text-[#E8D7B5]/85">
               {settings?.phone && (

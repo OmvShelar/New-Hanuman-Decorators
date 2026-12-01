@@ -133,8 +133,8 @@ export default function AdminProjectsPage() {
       {loading ? (
         <div className="h-64 bg-[#E8D7B5]/40 animate-pulse" />
       ) : (
-        <div className="bg-[#FDFBF7] border border-[#E8D7B5] overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+        <div className="bg-[#FDFBF7] border border-[#E8D7B5] rounded-xl overflow-x-auto">
+          <table className="w-full min-w-[680px] text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E8D7B5] bg-[#F3EBDD]/70 text-[11px] uppercase tracking-[0.18em] text-[#4A1026]">
                 <th className="p-4">Project</th>

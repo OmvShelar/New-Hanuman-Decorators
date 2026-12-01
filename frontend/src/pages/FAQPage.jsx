@@ -27,9 +27,9 @@ export default function FAQPage() {
     <>
       <SEOHead pageKey="faq" canonicalPath="/faq" />
       <PageBanner
-        eyebrow="FREQUENTLY ASKED QUESTIONS"
-        title="Planning Clarity & Guidance"
-        subtitle="Everything you need to know about booking timelines, bespoke mandap styling, milestone birthdays, corporate galas and consultations."
+        eyebrow="COMMON QUESTIONS"
+        title="Helpful Answers"
+        subtitle="Simple details about booking dates, custom setups, haldi canopies, balloon birthdays, and seating arrangements."
         imageUrl="/uploads/real/real-palace-jali-ivory-stage.jpg"
       />
 
