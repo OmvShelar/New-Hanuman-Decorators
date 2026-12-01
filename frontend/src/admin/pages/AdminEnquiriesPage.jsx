@@ -80,11 +80,10 @@ export default function AdminEnquiriesPage() {
         ...(eventTypeFilter !== 'All' ? { eventType: eventTypeFilter } : {}),
         ...(search ? { search } : {}),
       };
-      const response = await api.get('/admin/enquiries/export', {
-        params,
-        responseType: 'blob',
-      });
-      const blobUrl = URL.createObjectURL(new Blob([response.data], { type: 'text/csv;charset=utf-8;' }));
+      const csvData = await adminApi.exportEnquiriesCsv(params);
+      const blobUrl = URL.createObjectURL(
+        csvData instanceof Blob ? csvData : new Blob([csvData], { type: 'text/csv;charset=utf-8;' })
+      );
       const link = document.createElement('a');
       link.href = blobUrl;
       link.setAttribute('download', 'nhd-enquiries.csv');

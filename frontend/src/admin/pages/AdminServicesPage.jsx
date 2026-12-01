@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Plus, Edit3, Trash2, ArrowUp, ArrowDown, X, Star } from 'lucide-react';
 import { adminApi } from '../../services/api';
+import { EVENT_CATEGORIES } from '../../data/localStore';
 import { useToast } from '../../context/ToastContext';
 import { resolveMediaUrl } from '../../utils/media';
 import MediaUploadField from '../components/MediaUploadField';
@@ -8,7 +9,7 @@ import ConfirmDialog from '../components/ConfirmDialog';
 
 const EMPTY_SERVICE = {
   title: '',
-  category: 'Wedding & Ceremonial',
+  category: 'Weddings',
   shortDescription: '',
   detailedDescription: '',
   coverImageUrl: '',
@@ -268,10 +269,16 @@ export default function AdminServicesPage() {
                 </label>
                 <input
                   required
+                  list="service-categories-list"
                   className={inputClass}
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
                 />
+                <datalist id="service-categories-list">
+                  {EVENT_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat} />
+                  ))}
+                </datalist>
               </div>
             </div>
 

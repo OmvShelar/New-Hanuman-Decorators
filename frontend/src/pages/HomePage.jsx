@@ -23,6 +23,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/effect-fade';
 
 import { publicApi } from '../services/api';
+import { EVENT_CATEGORIES } from '../data/localStore';
 import { useSite } from '../context/SiteContext';
 import SEOHead from '../components/common/SEOHead';
 import SmartImage from '../components/common/SmartImage';
@@ -44,92 +45,178 @@ import {
 } from '../components/animations/ScrollPrimitives';
 import { buildWhatsAppUrl } from '../utils/media';
 
-const CURATED_SEED_PORTRAITS = [
+const CURATED_REAL_PORTRAITS = [
   {
-    url: '/uploads/seed/floral-entrance-arch.jpg',
-    title: 'Grand Floral Welcome Corridor',
+    url: '/uploads/real/real-night-chandelier-corridor.jpg',
+    title: 'Twilight Crystal Chandelier Corridor',
     category: 'Entrance Architecture',
-    description: 'Lantern-lit floral archway crafted with fresh hydrangeas and roses.',
+    description: 'Luminous evening walkway framed by white drapes, floral beams and glowing chandeliers.',
   },
   {
-    url: '/uploads/seed/hero-royal-mandap.jpg',
-    title: 'Royal Carved Gold Mandap',
-    category: 'Wedding Mandap',
-    description: 'Hand-carved heritage pillars draped in rich burgundy velvet and blooms.',
-  },
-  {
-    url: '/uploads/seed/jaimala-lotus-stage.jpg',
-    title: 'Lotus Jaimala Amphitheatre',
-    category: 'Ceremonial Stage',
-    description: 'Illuminated lotus backdrop styled for twilight varmala ceremonies.',
-  },
-  {
-    url: '/uploads/seed/chandelier-lighting-aisle.jpg',
-    title: 'Crystal Chandelier Dining Aisle',
-    category: 'Ambient Lighting',
-    description: 'Warm fairy canopy and suspended crystal chandeliers over floral tables.',
-  },
-  {
-    url: '/uploads/seed/reception-stage-gold.jpg',
-    title: 'Champagne & Gold Reception Arch',
+    url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
+    title: 'Crimson Velvet & White Arched Stage',
     category: 'Reception Stage',
-    description: 'Sculpted champagne frame with cascading ivory botanicals.',
+    description: 'Grand arched reception stage with crimson velvet alcoves, chandeliers and fresh floral border.',
   },
   {
-    url: '/uploads/seed/floral-ceiling-sangeet.jpg',
-    title: 'Suspended Floral Sangeet Canopy',
-    category: 'Sangeet & Mehendi',
-    description: 'Lush overhead floral ceiling bathed in warm amber spotlights.',
+    url: '/uploads/real/real-palace-jali-ivory-stage.jpg',
+    title: 'Royal Carved Jali & Ivory Palace Stage',
+    category: 'Wedding Stage',
+    description: 'Intricately carved ivory jali arches, warm uplighting and sculpted floral arrangements.',
   },
   {
-    url: '/uploads/seed/haldi-marigold-courtyard.jpg',
-    title: 'Marigold & Brass Urli Haldi',
-    category: 'Haldi Ceremony',
-    description: 'Sunlit courtyard draped in fresh yellow & orange marigold garlands.',
+    url: '/uploads/real/real-red-rose-gold-arch-stage.jpg',
+    title: 'Illuminated Gold Arch & Crimson Rose Stage',
+    category: 'Engagement & Reception',
+    description: 'Glowing golden LED arches wrapped in lush crimson roses and warm crystal chandeliers.',
   },
   {
-    url: '/uploads/seed/pastel-floral-swing.jpg',
-    title: 'Pastel Rose Floral Jhula',
-    category: 'Mehendi Lounge',
-    description: 'Hand-woven botanical swing accented with blush roses and mogra.',
+    url: '/uploads/real/real-crystal-drape-aisle.jpg',
+    title: 'Crystal Chandelier & Ivory Drape Aisle',
+    category: 'Floral Walkway',
+    description: 'Suspended crystal chandeliers beneath flowing white drapes and dense botanical garlands.',
   },
   {
-    url: '/uploads/seed/candlelit-dining-pavilion.jpg',
-    title: 'Candlelit Glass Pavilion',
-    category: 'Hospitality Dining',
-    description: 'Intimate evening dining tables glowing under warm taper candles.',
+    url: '/uploads/real/real-ivory-arch-lawn-stage.jpg',
+    title: 'Ivory Botanical Arch Lawn Stage',
+    category: 'Outdoor Reception',
+    description: 'Expansive white-and-ivory architectural arch stage styled on a manicured garden lawn.',
   },
   {
-    url: '/uploads/seed/mehendi-lounge-setup.jpg',
-    title: 'Sage & Champagne Mehendi Cabana',
-    category: 'Mehendi Decor',
-    description: 'Golden-hour garden lounge with floral bells and silk cushions.',
+    url: '/uploads/real/real-sparkler-couple-reception-stage.jpg',
+    title: 'Grand Sparkler Couple Reception Stage',
+    category: 'Signature Reception',
+    description: 'Chandelier-lit white arched stage framed with greenery, floral urns and cold-sparkler entry.',
   },
   {
-    url: '/uploads/seed/engagement-floral-stage.jpg',
-    title: 'Blush Crescent Engagement Lounge',
-    category: 'Engagement',
-    description: 'Romantic rose velvet couple seating framed by candlelit florals.',
+    url: '/uploads/real/real-lotus-grand-stage.jpg',
+    title: 'Grand Ivory Lotus Floral Stage',
+    category: 'Wedding Stage',
+    description: 'Sculpted multi-petal lotus centerpiece flanked by cascading pink and ivory florals.',
   },
   {
-    url: '/uploads/seed/ganpati-festival-mandap.jpg',
-    title: 'Heritage Ganpati Temple Mandap',
-    category: 'Festival Decor',
-    description: 'Carved antique gold torana with maroon silk drapes and brass diyas.',
+    url: '/uploads/real/real-red-rose-led-night-stage.jpg',
+    title: 'Twilight Red Rose & Velvet Royal Sofa Stage',
+    category: 'Evening Reception',
+    description: 'Carved velvet royal loveseat beneath illuminated halo arches and lush rose garlands.',
   },
   {
-    url: '/uploads/seed/corporate-gala-decor.jpg',
-    title: 'Champagne Geometric Gala Stage',
-    category: 'Corporate Gala',
-    description: 'Architectural ballroom backdrop styled with refined ivory florals.',
+    url: '/uploads/real/real-white-monogram-arch-stage.jpg',
+    title: 'Pure White Monogram Arched Stage',
+    category: 'Reception Architecture',
+    description: 'Crisp minimalist white arches with chandelier alcoves and cascading floral table skirt.',
+  },
+  {
+    url: '/uploads/real/real-pastel-geometric-stage.jpg',
+    title: 'Pastel Geometric & Gold-Crest Stage',
+    category: 'Engagement Stage',
+    description: 'Layered geometric backdrop with pastel floral pillars, golden cages and velvet seating.',
+  },
+  {
+    url: '/uploads/real/real-wooden-slatted-garden-stage.jpg',
+    title: 'Botanical Wooden Slatted Garden Stage',
+    category: 'Outdoor Ceremony',
+    description: 'Warm timber columns, fairy-light canopy, rattan lanterns and organic pampas florals.',
+  },
+  {
+    url: '/uploads/real/real-marble-floral-stage.jpg',
+    title: 'Marble Panel & White Floral Stage',
+    category: 'Modern Reception',
+    description: 'Angled marble-vein backdrop accented with asymmetric white rose clusters and spotlights.',
+  },
+  {
+    url: '/uploads/real/real-chandelier-walkway.jpg',
+    title: 'Red Carpet & Chandelier Drape Walkway',
+    category: 'Entrance Architecture',
+    description: 'Grand red-carpet corridor framed by sheer white drapes, greenery and crystal chandeliers.',
+  },
+  {
+    url: '/uploads/real/real-led-arch-reception-stage.jpg',
+    title: 'Midnight & Gold LED Arch Stage',
+    category: 'Reception Stage',
+    description: 'Modern black drape backdrop with glowing golden arches, floral wreath & royal sofa.',
+  },
+  {
+    url: '/uploads/real/real-floral-mandap-portrait.jpg',
+    title: 'Traditional Banana Leaf & Rose Mandap',
+    category: 'Wedding Mandap',
+    description: 'Handcrafted wedding mandap adorned with fresh banana leaves, brass urlis and pink floral drops.',
+  },
+  {
+    url: '/uploads/real/real-ganpati-altar.jpg',
+    title: 'Heritage Carved Ganpati Pooja Altar',
+    category: 'Ceremonial Altar',
+    description: 'Traditional carved wooden backdrop with mogra garlands, yellow orchids and brass samai.',
+  },
+  {
+    url: '/uploads/real/real-mogra-entrance-gate.jpg',
+    title: 'Traditional Mogra & Rustic Door Gate',
+    category: 'Welcome Gate',
+    description: 'Fragrant jasmine mogra strands and antique wooden doors welcoming wedding guests.',
+  },
+  {
+    url: '/uploads/real/real-sunset-lawn-seating.jpg',
+    title: 'Twilight Lawn Seating & Truss Lighting',
+    category: 'Outdoor Wedding',
+    description: 'Expansive outdoor lawn arrangement with red carpet aisle, white sofas and truss lighting.',
+  },
+  {
+    url: '/uploads/real/real-gold-canopy-pavilion.jpg',
+    title: 'Gold & White Scalloped Mandap Pavilion',
+    category: 'Event Canopy',
+    description: 'Sunlit outdoor pavilion draped in champagne gold pleats with coordinated guest seating.',
+  },
+  {
+    url: '/uploads/real/real-ceremony-aisle-sofas.jpg',
+    title: 'Grand Ceremony Aisle & Sofa Seating',
+    category: 'Ceremony Layout',
+    description: 'Symmetrical white-and-gold chair rows and lounge sofas flanking the patterned carpet aisle.',
+  },
+  {
+    url: '/uploads/real/real-banquet-lawn-dining.jpg',
+    title: 'Banquet Seating & Palm Lawn Hospitality',
+    category: 'Dining & Seating',
+    description: 'Curated outdoor dining buffet counters and draped guest seating beneath coconut palms.',
+  },
+  {
+    url: '/uploads/real/real-gold-drape-guest-pavilion.jpg',
+    title: 'Gold-Draped Guest Pavilion & Stage',
+    category: 'Guest Hospitality',
+    description: 'Shaded gold-valance mandap seating with audio-visual truss and ceremonial lawn setup.',
   },
 ];
+
+const SEED_TO_REAL_MAP = {
+  '/uploads/seed/hero-royal-mandap.jpg': '/uploads/real/real-palace-jali-ivory-stage.jpg',
+  '/uploads/seed/reception-stage-gold.jpg': '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
+  '/uploads/seed/chandelier-lighting-aisle.jpg': '/uploads/real/real-night-chandelier-corridor.jpg',
+  '/uploads/seed/floral-entrance-arch.jpg': '/uploads/real/real-crystal-drape-aisle.jpg',
+  '/uploads/seed/ganpati-festival-mandap.jpg': '/uploads/real/real-ganpati-altar.jpg',
+  '/uploads/seed/corporate-gala-decor.jpg': '/uploads/real/real-ivory-arch-lawn-stage.jpg',
+  '/uploads/seed/haldi-marigold-courtyard.jpg': '/uploads/real/real-floral-mandap-portrait.jpg',
+  '/uploads/seed/mehendi-lounge-setup.jpg': '/uploads/real/real-wooden-slatted-garden-stage.jpg',
+  '/uploads/seed/engagement-floral-stage.jpg': '/uploads/real/real-red-rose-gold-arch-stage.jpg',
+};
+
+function preferRealUrl(url, fallbackIndex = 0) {
+  if (!url) {
+    return CURATED_REAL_PORTRAITS[fallbackIndex % CURATED_REAL_PORTRAITS.length].url;
+  }
+  if (SEED_TO_REAL_MAP[url]) {
+    return SEED_TO_REAL_MAP[url];
+  }
+  if (url.startsWith('/uploads/seed/')) {
+    return CURATED_REAL_PORTRAITS[fallbackIndex % CURATED_REAL_PORTRAITS.length].url;
+  }
+  return url;
+}
 
 export default function HomePage() {
   const { settings } = useSite();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeProjectCat, setActiveProjectCat] = useState('All');
+  const [activeServiceCat, setActiveServiceCat] = useState('All');
   const [activePortraitIdx, setActivePortraitIdx] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
@@ -160,7 +247,7 @@ export default function HomePage() {
   const testimonials = data?.testimonials || [];
   const gallery = data?.gallery || [];
 
-  // Build rich deduplicated pool of images for portraits, slanted carousel, 3D slider, and Lightbox
+  // Build rich deduplicated pool leading with real uploaded event photography + custom CMS uploads
   const showcaseImages = useMemo(() => {
     const map = new Map();
     const pushItem = (url, title, category, description) => {
@@ -176,39 +263,71 @@ export default function HomePage() {
       });
     };
 
-    gallery.forEach((g) => pushItem(g.imageUrl, g.title, g.category, g.description));
-    projects.forEach((p) => {
-      pushItem(p.coverImageUrl, p.title, p.category, p.location);
-      (p.galleryImages || []).forEach((imgUrl, i) =>
-        pushItem(imgUrl, `${p.title} • View ${i + 1}`, p.category, p.location)
-      );
+    // Custom owner uploads from CMS come first (anything not /uploads/seed/)
+    gallery.forEach((g) => {
+      if (g.imageUrl && !g.imageUrl.startsWith('/uploads/seed/')) {
+        pushItem(g.imageUrl, g.title, g.category, g.description);
+      }
     });
+    projects.forEach((p) => {
+      if (p.coverImageUrl && !p.coverImageUrl.startsWith('/uploads/seed/')) {
+        pushItem(p.coverImageUrl, p.title, p.category, p.location);
+      }
+      const extraImgs = p.images || p.galleryImages || [];
+      extraImgs.forEach((entry, i) => {
+        const imgUrl = typeof entry === 'string' ? entry : entry?.url;
+        if (imgUrl && !imgUrl.startsWith('/uploads/seed/')) {
+          pushItem(imgUrl, entry?.caption || `${p.title} • View ${i + 1}`, p.category, p.location);
+        }
+      });
+    });
+
+    // Real curated celebration photos
+    CURATED_REAL_PORTRAITS.forEach((item) =>
+      pushItem(item.url, item.title, item.category, item.description)
+    );
+
     services.forEach((s) => pushItem(s.coverImageUrl, s.title, s.category, s.shortDescription));
     (content.instagramImages || []).forEach((img) =>
       pushItem(img.url, img.caption, 'Social Journal', '')
     );
-    (content.heroSlides || []).forEach((slide) => {
-      if (slide.mediaType !== 'video') {
-        pushItem(slide.url, slide.caption, 'Signature Stage', '');
-      }
-    });
-    CURATED_SEED_PORTRAITS.forEach((item) =>
-      pushItem(item.url, item.title, item.category, item.description)
-    );
 
     return Array.from(map.values());
-  }, [gallery, projects, services, content.instagramImages, content.heroSlides]);
+  }, [gallery, projects, services, content.instagramImages]);
 
   // Curated portrait options for the Intro "The Atelier" interactive portrait showcase
   const atelierPortraits = useMemo(() => {
-    const primary = content.introImageUrl || '/uploads/seed/floral-entrance-arch.jpg';
+    const hasCustomIntro =
+      content.introImageUrl && !content.introImageUrl.startsWith('/uploads/seed/');
+    const primary = hasCustomIntro
+      ? content.introImageUrl
+      : '/uploads/real/real-night-chandelier-corridor.jpg';
+
+    const preferredIds = [
+      '/uploads/real/real-crystal-drape-aisle.jpg',
+      '/uploads/real/real-chandelier-walkway.jpg',
+      '/uploads/real/real-floral-mandap-portrait.jpg',
+      '/uploads/real/real-ganpati-altar.jpg',
+    ];
+
+    const prioritized = preferredIds
+      .map((u) => showcaseImages.find((img) => img.url === u))
+      .filter(Boolean);
+
+    const rest = showcaseImages.filter(
+      (img) => img.url !== primary && !preferredIds.includes(img.url)
+    );
+
     const candidates = [
       {
         url: primary,
-        title: content.introHeading || 'Signature Atelier Architecture',
+        title: hasCustomIntro
+          ? content.introHeading || 'Signature Atelier Architecture'
+          : 'Twilight Crystal Chandelier Corridor',
         category: 'The Atelier',
       },
-      ...showcaseImages.filter((img) => img.url !== primary),
+      ...prioritized,
+      ...rest,
     ];
     return candidates.slice(0, 5);
   }, [content.introImageUrl, content.introHeading, showcaseImages]);
@@ -218,8 +337,10 @@ export default function HomePage() {
     atelierPortraits[(activePortraitIdx + 1) % atelierPortraits.length] || atelierPortraits[0];
 
   const projectCategories = useMemo(() => {
-    const cats = new Set(projects.map((p) => p.category).filter(Boolean));
-    return ['All', ...Array.from(cats)];
+    const present = new Set(projects.map((p) => p.category).filter(Boolean));
+    const ordered = EVENT_CATEGORIES.filter((c) => present.has(c));
+    const extras = Array.from(present).filter((c) => !EVENT_CATEGORIES.includes(c));
+    return ['All', ...ordered, ...extras];
   }, [projects]);
 
   const filteredProjects = useMemo(() => {
@@ -230,23 +351,35 @@ export default function HomePage() {
     return list.slice(0, 6);
   }, [projects, activeProjectCat]);
 
-  const featuredServices = useMemo(() => {
-    const featured = services.filter((s) => s.isFeatured);
-    return (featured.length ? featured : services).slice(0, 6);
+  const serviceCategories = useMemo(() => {
+    const present = new Set(services.map((s) => s.category).filter(Boolean));
+    const ordered = EVENT_CATEGORIES.filter((c) => present.has(c));
+    const extras = Array.from(present).filter((c) => !EVENT_CATEGORIES.includes(c));
+    return ['All', ...ordered, ...extras];
   }, [services]);
 
+  const featuredServices = useMemo(() => {
+    if (activeServiceCat !== 'All') {
+      return services.filter((s) => s.category === activeServiceCat);
+    }
+    const featured = services.filter((s) => s.isFeatured);
+    return (featured.length ? featured : services).slice(0, 6);
+  }, [services, activeServiceCat]);
+
   const socialTiles = useMemo(() => {
-    const cmsTiles = content.instagramImages || [];
-    if (cmsTiles.length >= 8) return cmsTiles;
-    const seen = new Set(cmsTiles.map((t) => t.url));
+    const customCmsTiles = (content.instagramImages || []).filter(
+      (t) => t.url && !t.url.startsWith('/uploads/seed/')
+    );
+    if (customCmsTiles.length >= 8) return customCmsTiles;
+    const seen = new Set(customCmsTiles.map((t) => t.url));
     const extras = showcaseImages
       .filter((img) => !seen.has(img.url))
-      .slice(0, Math.max(0, 8 - cmsTiles.length))
+      .slice(0, Math.max(0, 8 - customCmsTiles.length))
       .map((img) => ({
         url: img.url,
         caption: img.title,
       }));
-    return [...cmsTiles, ...extras];
+    return [...customCmsTiles, ...extras];
   }, [content.instagramImages, showcaseImages]);
 
   const orderedSections = useMemo(() => {
@@ -462,7 +595,7 @@ export default function HomePage() {
             <div className="pointer-events-none absolute bottom-12 -left-16 w-80 h-80 rounded-full bg-[#681C35]/12 blur-[120px]" />
 
             <div className="editorial-container relative z-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                 <SectionHeader
                   eyebrow={content.servicesEyebrow || 'CURATED EXPERTISE'}
                   title={content.servicesHeading || 'Signature Decoration Services'}
@@ -472,13 +605,34 @@ export default function HomePage() {
                   to="/services"
                   className="glass-pill-light inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026] hover:bg-[#4A1026] hover:text-[#F8F5EF] transition-all shrink-0"
                 >
-                  <span>Explore All {services.length || 14} Services</span>
+                  <span>Explore All {services.length || 9} Services</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
 
-              <StaggerRevealGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                {featuredServices.map((srv) => (
+              {/* Celebration Category Pills */}
+              <div className="flex flex-wrap gap-2 mb-10">
+                {serviceCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveServiceCat(cat)}
+                    className={`px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
+                      activeServiceCat === cat
+                        ? 'bg-[#4A1026] text-[#E8D7B5] shadow-editorial border border-[#4A1026]'
+                        : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <StaggerRevealGrid
+                key={activeServiceCat}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+              >
+                {featuredServices.map((srv, idx) => (
                   <div key={srv._id} className="stagger-item">
                     <Link
                       to={`/services/${srv.slug}`}
@@ -486,7 +640,7 @@ export default function HomePage() {
                     >
                       <div className="relative aspect-[16/11] overflow-hidden">
                         <SmartImage
-                          src={srv.coverImageUrl}
+                          src={preferRealUrl(srv.coverImageUrl, idx)}
                           alt={srv.title}
                           width={750}
                           className="w-full h-full transition-transform duration-700 group-hover:scale-105"
@@ -571,7 +725,7 @@ export default function HomePage() {
                       >
                         <Link to={`/projects/${project.slug}`} className="block w-full h-full">
                           <SmartImage
-                            src={project.coverImageUrl}
+                            src={preferRealUrl(project.coverImageUrl, idx)}
                             alt={project.title}
                             width={1000}
                             className="w-full h-full transition-transform duration-700 group-hover:scale-105"

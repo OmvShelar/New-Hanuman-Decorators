@@ -2,10 +2,11 @@ import { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { publicApi } from '../services/api';
+import { EVENT_CATEGORIES } from '../data/localStore';
 import SEOHead from '../components/common/SEOHead';
 import PageBanner from '../components/common/PageBanner';
 import SmartImage from '../components/common/SmartImage';
-import { RevealBlock } from '../components/animations/ScrollPrimitives';
+import { StaggerRevealGrid } from '../components/animations/ScrollPrimitives';
 
 export default function ServicesPage() {
   const [services, setServices] = useState([]);
@@ -16,12 +17,15 @@ export default function ServicesPage() {
     publicApi
       .getServices()
       .then((res) => setServices(res.services || []))
+      .catch(() => setServices([]))
       .finally(() => setLoading(false));
   }, []);
 
   const categories = useMemo(() => {
-    const cats = new Set(services.map((s) => s.category).filter(Boolean));
-    return ['All', ...Array.from(cats)];
+    const present = new Set(services.map((s) => s.category).filter(Boolean));
+    const ordered = EVENT_CATEGORIES.filter((c) => present.has(c));
+    const extras = Array.from(present).filter((c) => !EVENT_CATEGORIES.includes(c));
+    return ['All', ...ordered, ...extras];
   }, [services]);
 
   const filtered = useMemo(() => {
@@ -35,12 +39,15 @@ export default function ServicesPage() {
       <PageBanner
         eyebrow="BESPOKE DECORATION SERVICES"
         title="Crafted for Every Ritual & Celebration"
-        subtitle="Explore our complete suite of wedding mandaps, floral stages, lighting architecture, festival installations and corporate event styling."
-        imageUrl="/uploads/seed/floral-entrance-arch.jpg"
+        subtitle="Explore our complete suite across Weddings, Engagements, Birthdays, Baby Showers, Corporate Parties, and VIP Events."
+        imageUrl="/uploads/real/real-crystal-drape-aisle.jpg"
       />
 
-      <section className="py-16 lg:py-24 bg-[#F8F5EF]">
-        <div className="editorial-container">
+      <section className="relative py-16 lg:py-24 bg-[#F8F5EF] overflow-hidden">
+        <div className="pointer-events-none absolute top-20 right-10 w-96 h-96 rounded-full bg-[#C5A15B]/18 blur-[130px]" />
+        <div className="pointer-events-none absolute bottom-10 left-10 w-80 h-80 rounded-full bg-[#681C35]/12 blur-[120px]" />
+
+        <div className="editorial-container relative z-10">
           {/* Category Filters */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
             {categories.map((cat) => (
@@ -48,10 +55,10 @@ export default function ServicesPage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-2.5 text-xs uppercase tracking-[0.18em] border transition-colors ${
+                className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] transition-all duration-300 ${
                   selectedCategory === cat
-                    ? 'bg-[#4A1026] text-[#E8D7B5] border-[#4A1026]'
-                    : 'bg-[#FDFBF7] text-[#4A1026] border-[#E8D7B5] hover:border-[#C5A15B]'
+                    ? 'bg-[#4A1026] text-[#E8D7B5] border border-[#4A1026] shadow-editorial'
+                    : 'glass-pill-light text-[#4A1026] hover:border-[#4A1026]'
                 }`}
               >
                 {cat}
@@ -62,20 +69,23 @@ export default function ServicesPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-96 bg-[#EFE6D5] animate-pulse border border-[#E8D7B5]" />
+                <div key={i} className="h-96 rounded-2xl bg-[#EFE6D5] animate-pulse border border-[#E8D7B5]" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-16 border border-[#E8D7B5] bg-[#FDFBF7]">
+            <div className="glass-ivory rounded-2xl text-center py-16 px-6">
               <p className="font-display text-2xl text-[#4A1026]">No services found in this category.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {filtered.map((srv, idx) => (
-                <RevealBlock key={srv._id} delay={(idx % 3) * 0.06}>
+            <StaggerRevealGrid
+              key={selectedCategory}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+            >
+              {filtered.map((srv) => (
+                <div key={srv._id} className="stagger-item">
                   <Link
                     to={`/services/${srv.slug}`}
-                    className="group luxury-card h-full flex flex-col"
+                    className="group glass-ivory rounded-2xl overflow-hidden h-full flex flex-col transition-transform duration-500 hover:-translate-y-1.5"
                   >
                     <div className="relative aspect-[16/11] overflow-hidden">
                       <SmartImage
@@ -84,7 +94,8 @@ export default function ServicesPage() {
                         width={750}
                         className="w-full h-full transition-transform duration-700 group-hover:scale-105"
                       />
-                      <span className="absolute top-3 left-3 bg-[#F8F5EF]/95 px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#4A1026] border border-[#C5A15B]/60">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#171514]/35 via-transparent to-transparent" />
+                      <span className="glass-pill-light absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
                         {srv.category}
                       </span>
                     </div>
@@ -97,15 +108,15 @@ export default function ServicesPage() {
                           {srv.shortDescription}
                         </p>
                       </div>
-                      <div className="mt-6 pt-4 border-t border-[#E8D7B5] flex items-center justify-between text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
+                      <div className="mt-6 pt-4 border-t border-[#C5A15B]/30 flex items-center justify-between text-xs uppercase tracking-[0.2em] font-semibold text-[#4A1026]">
                         <span>View Details</span>
                         <ArrowRight className="w-4 h-4 text-[#C5A15B] transition-transform group-hover:translate-x-1.5" />
                       </div>
                     </div>
                   </Link>
-                </RevealBlock>
+                </div>
               ))}
-            </div>
+            </StaggerRevealGrid>
           )}
         </div>
       </section>

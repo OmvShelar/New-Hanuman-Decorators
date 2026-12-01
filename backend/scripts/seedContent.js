@@ -13,15 +13,15 @@ const FAQ = require('../models/FAQ');
 const SEOSettings = require('../models/SEOSettings');
 
 const MEDIA = {
-  mandap: '/uploads/seed/hero-royal-mandap.jpg',
-  reception: '/uploads/seed/reception-stage-gold.jpg',
-  haldi: '/uploads/seed/haldi-marigold-courtyard.jpg',
-  entrance: '/uploads/seed/floral-entrance-arch.jpg',
-  mehendi: '/uploads/seed/mehendi-lounge-setup.jpg',
-  corporate: '/uploads/seed/corporate-gala-decor.jpg',
-  ganpati: '/uploads/seed/ganpati-festival-mandap.jpg',
-  chandelier: '/uploads/seed/chandelier-lighting-aisle.jpg',
-  engagement: '/uploads/seed/engagement-floral-stage.jpg',
+  mandap: '/uploads/real/real-palace-jali-ivory-stage.jpg',
+  reception: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
+  haldi: '/uploads/real/real-floral-mandap-portrait.jpg',
+  entrance: '/uploads/real/real-crystal-drape-aisle.jpg',
+  mehendi: '/uploads/real/real-wooden-slatted-garden-stage.jpg',
+  corporate: '/uploads/real/real-ivory-arch-lawn-stage.jpg',
+  ganpati: '/uploads/real/real-ganpati-altar.jpg',
+  chandelier: '/uploads/real/real-night-chandelier-corridor.jpg',
+  engagement: '/uploads/real/real-red-rose-gold-arch-stage.jpg',
 };
 
 async function seedContent() {

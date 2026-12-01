@@ -19,6 +19,7 @@ export default function FAQPage() {
         setFaqs(list);
         if (list.length > 0) setOpenId(list[0]._id);
       })
+      .catch(() => setFaqs([]))
       .finally(() => setLoading(false));
   }, []);
 
@@ -28,7 +29,8 @@ export default function FAQPage() {
       <PageBanner
         eyebrow="FREQUENTLY ASKED QUESTIONS"
         title="Planning Clarity & Guidance"
-        subtitle="Everything you need to know about booking timelines, bespoke mandap styling, florals and consultation."
+        subtitle="Everything you need to know about booking timelines, bespoke mandap styling, milestone birthdays, corporate galas and consultations."
+        imageUrl="/uploads/real/real-palace-jali-ivory-stage.jpg"
       />
 
       <section className="py-16 lg:py-24 bg-[#F8F5EF]">

@@ -1,21 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Upload, Trash2, Search, Edit3, X, CheckSquare, Square, ArrowLeft, ArrowRight } from 'lucide-react';
 import { adminApi } from '../../services/api';
+import { EVENT_CATEGORIES } from '../../data/localStore';
 import { useToast } from '../../context/ToastContext';
 import { resolveMediaUrl } from '../../utils/media';
 import ConfirmDialog from '../components/ConfirmDialog';
 
-const CATEGORIES = [
-  'Royal Mandap',
-  'Wedding Stage',
-  'Reception Stage',
-  'Floral Entrance',
-  'Haldi & Mehendi',
-  'Engagement',
-  'Lighting & Dining',
-  'Corporate Event',
-  'Festival Decor',
-];
+const CATEGORIES = EVENT_CATEGORIES;
 
 export default function AdminGalleryPage() {
   const { showToast } = useToast();
@@ -23,7 +14,7 @@ export default function AdminGalleryPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
-  const [uploadCategory, setUploadCategory] = useState('Royal Mandap');
+  const [uploadCategory, setUploadCategory] = useState('Weddings');
   const [uploading, setUploading] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);

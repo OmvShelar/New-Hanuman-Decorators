@@ -23,15 +23,15 @@ const schema = z.object({
 });
 
 const EVENT_TYPES = [
-  'Wedding Decoration',
-  'Traditional Mandap Decoration',
-  'Reception Stage Decoration',
-  'Haldi & Mehendi Decoration',
-  'Engagement Decoration',
-  'Birthday / Milestone Party',
-  'Corporate Event / Gala',
-  'Ganpati & Festival Decoration',
-  'Custom Theme Decoration',
+  'Weddings',
+  'Engagements',
+  'Birthdays',
+  'Baby Showers',
+  'Corporate Parties',
+  'VIP Events',
+  'Haldi & Mehendi',
+  'Festival Decor',
+  'Custom Theme Celebration',
 ];
 
 export default function EnquiryForm({

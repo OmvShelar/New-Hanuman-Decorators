@@ -78,14 +78,14 @@ export default function AdminDashboardPage() {
         <div className="flex flex-wrap gap-2.5">
           <Link
             to="/admin/projects"
-            className="inline-flex items-center gap-1.5 bg-[#4A1026] text-[#E8D7B5] px-4 py-2.5 text-xs uppercase tracking-wider font-semibold hover:bg-[#681C35]"
+            className="inline-flex items-center gap-1.5 bg-[#4A1026] text-[#E8D7B5] px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold hover:bg-[#681C35] transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Project</span>
           </Link>
           <Link
             to="/admin/gallery"
-            className="inline-flex items-center gap-1.5 border border-[#C5A15B] bg-[#FDFBF7] text-[#4A1026] px-4 py-2.5 text-xs uppercase tracking-wider font-semibold hover:bg-[#F3EBDD]"
+            className="glass-pill-light inline-flex items-center gap-1.5 text-[#4A1026] px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold hover:bg-[#F3EBDD] transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Upload Gallery</span>
@@ -101,7 +101,7 @@ export default function AdminDashboardPage() {
             <Link
               key={card.label}
               to={card.to}
-              className="bg-[#FDFBF7] border border-[#E8D7B5] p-6 hover:border-[#C5A15B] transition-all flex items-center justify-between"
+              className="glass-ivory rounded-2xl p-6 transition-all flex items-center justify-between hover:-translate-y-0.5"
             >
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-[#681C35] font-medium">
@@ -109,7 +109,7 @@ export default function AdminDashboardPage() {
                 </p>
                 <p className="font-display text-4xl text-[#4A1026] mt-1">{card.value}</p>
               </div>
-              <div className="w-12 h-12 bg-[#F3EBDD] border border-[#C5A15B]/50 flex items-center justify-center text-[#4A1026]">
+              <div className="w-12 h-12 rounded-xl bg-[#F3EBDD] border border-[#C5A15B]/50 flex items-center justify-center text-[#4A1026]">
                 <Icon className="w-5 h-5 text-[#A98748]" />
               </div>
             </Link>
@@ -117,16 +117,25 @@ export default function AdminDashboardPage() {
         })}
       </div>
 
-      {/* Real MongoDB Enquiry Trend & Status Breakdown */}
+      {/* Enquiry Trend & Status Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-[#FDFBF7] border border-[#E8D7B5] p-6">
+        <div className="lg:col-span-7 glass-ivory rounded-2xl p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="font-display text-2xl text-[#4A1026]">Enquiry Trends (6 Months)</h2>
-              <p className="text-xs text-[#171514]/65">Live enquiries recorded in MongoDB</p>
+              <p className="text-xs text-[#171514]/65">
+                {data?.storageMode === 'local-studio'
+                  ? 'Persisted locally in browser Studio CMS'
+                  : 'Live enquiries recorded in database'}
+              </p>
             </div>
             <span className="text-[11px] uppercase tracking-widest text-[#A98748]">
-              Storage: {data?.storageMode === 'cloudinary' ? 'Cloudinary' : 'Local Dev'}
+              Mode:{' '}
+              {data?.storageMode === 'cloudinary'
+                ? 'Cloudinary'
+                : data?.storageMode === 'local-studio'
+                ? 'Frontend Studio'
+                : 'Local Dev'}
             </span>
           </div>
 

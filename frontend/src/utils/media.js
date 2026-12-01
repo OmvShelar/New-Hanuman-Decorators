@@ -9,13 +9,20 @@ const MEDIA_BASE =
  */
 export function resolveMediaUrl(url, width = null) {
   if (!url) return '';
+  if (url.startsWith('data:') || url.startsWith('blob:')) {
+    return url;
+  }
   if (url.startsWith('http://') || url.startsWith('https://')) {
     if (width && url.includes('res.cloudinary.com') && url.includes('/upload/')) {
       return url.replace('/upload/', `/upload/f_auto,q_auto,w_${width},c_limit/`);
     }
     return url;
   }
-  if (url.startsWith('/uploads/seed/')) {
+  if (
+    url.startsWith('/uploads/seed/') ||
+    url.startsWith('/uploads/real/') ||
+    url.startsWith('/uploads/brand/')
+  ) {
     return url;
   }
   if (url.startsWith('/uploads')) {

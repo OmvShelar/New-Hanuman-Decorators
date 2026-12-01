@@ -15,13 +15,14 @@ export default function ContactPage() {
         eyebrow="CONNECT WITH OUR STUDIO"
         title="Begin Your Celebration Plan"
         subtitle="Visit our design studio, speak with our team or submit your event dates for a bespoke decoration consultation."
-        imageUrl="/uploads/seed/engagement-floral-stage.jpg"
+        imageUrl="/uploads/real/real-red-rose-gold-arch-stage.jpg"
       />
 
-      <section id="enquiry-form" className="py-16 lg:py-24 bg-[#F8F5EF]">
-        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section id="enquiry-form" className="relative py-16 lg:py-24 bg-[#F8F5EF] overflow-hidden">
+        <div className="pointer-events-none absolute top-16 right-10 w-96 h-96 rounded-full bg-[#C5A15B]/18 blur-[130px]" />
+        <div className="editorial-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#FDFBF7] border border-[#E8D7B5] p-8 space-y-6">
+            <div className="glass-ivory rounded-2xl p-8 space-y-6">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.25em] text-[#A98748] font-semibold">
                   STUDIO DETAILS
@@ -82,12 +83,12 @@ export default function ContactPage() {
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[#E8D7B5] flex flex-wrap gap-3">
+              <div className="pt-4 border-t border-[#C5A15B]/30 flex flex-wrap gap-3">
                 <a
                   href={buildWhatsAppUrl(settings?.whatsappNumber)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#4A1026] text-[#E8D7B5] px-5 py-3 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#681C35]"
+                  className="inline-flex items-center gap-2 bg-[#4A1026] text-[#E8D7B5] px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#681C35]"
                 >
                   <MessageCircle className="w-4 h-4 text-[#C5A15B]" />
                   <span>WhatsApp Chat</span>
@@ -98,7 +99,7 @@ export default function ContactPage() {
                     href={settings.googleMapsLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 border border-[#C5A15B] text-[#4A1026] px-5 py-3 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E8D7B5]/40"
+                    className="inline-flex items-center gap-2 border border-[#C5A15B] text-[#4A1026] px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E8D7B5]/40"
                   >
                     <span>Open Maps</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -108,7 +109,7 @@ export default function ContactPage() {
             </div>
 
             {settings?.googleMapsEmbedUrl && (
-              <div className="border border-[#E8D7B5] overflow-hidden h-64 bg-[#EFE6D5]">
+              <div className="rounded-2xl border border-[#E8D7B5] overflow-hidden h-64 bg-[#EFE6D5]">
                 <iframe
                   title="New Hanuman Decorators Studio Map"
                   src={settings.googleMapsEmbedUrl}
@@ -121,7 +122,7 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <EnquiryForm sourcePage="contact-page" />
+            <EnquiryForm sourcePage="contact-page" glass />
           </div>
         </div>
       </section>

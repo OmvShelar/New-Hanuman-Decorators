@@ -17,6 +17,7 @@ export default function AboutPage() {
     publicApi
       .getAbout()
       .then(setData)
+      .catch(() => setData(null))
       .finally(() => setLoading(false));
   }, []);
 
@@ -38,18 +39,18 @@ export default function AboutPage() {
         eyebrow={about.heroEyebrow || 'OUR HERITAGE & VISION'}
         title={about.heroTitle || 'Architecture of Joyful Celebrations'}
         subtitle={about.heroSubtitle}
-        imageUrl={about.heroImageUrl}
+        imageUrl={about.heroImageUrl || '/uploads/real/real-palace-jali-ivory-stage.jpg'}
       />
 
       {/* Brand Story */}
       <section className="py-20 lg:py-28 bg-[#F8F5EF]">
         <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6 relative">
-            <div className="hidden sm:block absolute -bottom-5 -right-5 left-8 top-8 border border-[#C5A15B]/60 pointer-events-none" />
-            <RevealImage className="relative aspect-[4/3] shadow-editorial">
+            <div className="hidden sm:block absolute -bottom-5 -right-5 left-8 top-8 rounded-2xl border border-[#C5A15B]/60 pointer-events-none" />
+            <RevealImage className="relative aspect-[4/3] rounded-2xl shadow-editorial">
               <ParallaxFrame className="w-full h-[112%] -mt-[6%]" offset={20}>
                 <SmartImage
-                  src={about.storyImageUrl || '/uploads/seed/hero-royal-mandap.jpg'}
+                  src={about.storyImageUrl || '/uploads/real/real-night-chandelier-corridor.jpg'}
                   alt={about.storyHeading || 'New Hanuman Decorators Story'}
                   width={1000}
                   className="w-full h-full"

@@ -17,3 +17,4 @@ frontend/dist/
 # User uploaded media in local dev (Cloudinary used in production)
 backend/uploads/*
 !backend/uploads/seed/
+!backend/uploads/real/

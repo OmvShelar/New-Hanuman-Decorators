@@ -11,12 +11,12 @@ export default function Footer() {
   const quickLinks = (navigation || []).filter((n) => !n.isCta && n.isVisible !== false).slice(0, 6);
 
   const signatureServices = [
-    { label: 'Wedding Decoration', path: '/services/wedding-decoration' },
-    { label: 'Traditional Mandap Decoration', path: '/services/traditional-mandap-decoration' },
-    { label: 'Reception Stage Decoration', path: '/services/reception-stage-decoration' },
-    { label: 'Haldi Decoration', path: '/services/haldi-decoration' },
-    { label: 'Mehendi Decoration', path: '/services/mehendi-decoration' },
-    { label: 'Corporate Event Decoration', path: '/services/corporate-event-decoration' },
+    { label: 'Weddings & Royal Mandaps', path: '/services/royal-wedding-mandap-stage-architecture' },
+    { label: 'Engagements & Couple Lounges', path: '/services/engagement-ring-ceremony-couple-lounge' },
+    { label: 'Birthdays & Milestones', path: '/services/bespoke-birthday-party-milestone-styling' },
+    { label: 'Baby Showers & Naming', path: '/services/baby-shower-naming-ceremony-decor' },
+    { label: 'Corporate Parties & Galas', path: '/services/corporate-parties-galas-brand-launches' },
+    { label: 'VIP Events & Special Entries', path: '/services/vip-events-private-soirees-special-entries' },
   ];
 
   return (
@@ -42,7 +42,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+                className="w-10 h-10 rounded-full border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -52,7 +52,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Facebook"
-                  className="w-10 h-10 border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+                  className="w-10 h-10 rounded-full border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -62,7 +62,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="WhatsApp"
-                className="w-10 h-10 border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
+                className="w-10 h-10 rounded-full border border-[#C5A15B]/45 flex items-center justify-center text-[#E8D7B5] hover:bg-[#C5A15B] hover:text-[#171514] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
               </a>
@@ -109,7 +109,7 @@ export default function Footer() {
           {/* Signature Services */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="font-display text-lg tracking-wider uppercase text-[#C5A15B]">
-              Signature Services
+              Celebration Categories
             </h3>
             <ul className="space-y-2.5 text-sm text-[#E8D7B5]/80">
               {signatureServices.map((srv) => (
@@ -181,6 +181,9 @@ export default function Footer() {
             </Link>
             <Link to="/terms" className="hover:text-[#F8F5EF] transition-colors">
               Terms &amp; Conditions
+            </Link>
+            <Link to="/admin" className="text-[#C5A15B] hover:text-[#F8F5EF] transition-colors">
+              Admin CMS
             </Link>
           </div>
         </div>

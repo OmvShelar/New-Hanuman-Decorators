@@ -15,24 +15,34 @@ gsap.registerPlugin(ScrollTrigger);
 
 const DEFAULT_HERO_SLIDES = [
   {
-    url: '/uploads/seed/hero-royal-mandap.jpg',
+    url: '/uploads/real/real-crimson-arch-chandelier-stage.jpg',
     mediaType: 'image',
-    caption: 'Royal Carved Gold Mandap & Velvet Drapery',
+    caption: 'Crimson Velvet & White Arched Chandelier Stage',
   },
   {
-    url: '/uploads/seed/reception-stage-gold.jpg',
+    url: '/uploads/real/real-palace-jali-ivory-stage.jpg',
     mediaType: 'image',
-    caption: 'Grand Champagne & Burgundy Reception Arch',
+    caption: 'Royal Carved Jali & Ivory Floral Palace Stage',
   },
   {
-    url: '/uploads/seed/chandelier-lighting-aisle.jpg',
+    url: '/uploads/real/real-night-chandelier-corridor.jpg',
     mediaType: 'image',
-    caption: 'Twilight Crystal Chandelier Dining Aisle',
+    caption: 'Twilight Crystal Chandelier & Ivory Drape Corridor',
   },
   {
-    url: '/uploads/seed/jaimala-lotus-stage.jpg',
+    url: '/uploads/real/real-red-rose-gold-arch-stage.jpg',
     mediaType: 'image',
-    caption: 'Luminous Lotus Jaimala Stage Architecture',
+    caption: 'Illuminated Gold Arch & Crimson Rose Stage',
+  },
+  {
+    url: '/uploads/real/real-ivory-arch-lawn-stage.jpg',
+    mediaType: 'image',
+    caption: 'Ivory Botanical Arch Lawn Reception Stage',
+  },
+  {
+    url: '/uploads/real/real-sparkler-couple-reception-stage.jpg',
+    mediaType: 'image',
+    caption: 'Grand Sparkler Couple Reception & Chandelier Backdrop',
   },
 ];
 
@@ -43,15 +53,21 @@ export default function HeroSection({ content, extraPortraits = [] }) {
   const swiperRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const slides = content?.heroSlides?.length
+  const rawSlides = content?.heroSlides?.length
     ? [...content.heroSlides].sort((a, b) => (a.order || 0) - (b.order || 0))
-    : DEFAULT_HERO_SLIDES;
+    : [];
+
+  const hasCustomUpload = rawSlides.some(
+    (s) => s.url && !s.url.startsWith('/uploads/seed/')
+  );
+
+  const slides = hasCustomUpload ? rawSlides : DEFAULT_HERO_SLIDES;
 
   const activeSlide = slides[activeIdx] || slides[0];
   const secondaryImage =
     extraPortraits.find((img) => img.url && img.url !== activeSlide?.url)?.url ||
     slides[(activeIdx + 1) % slides.length]?.url ||
-    '/uploads/seed/floral-entrance-arch.jpg';
+    '/uploads/real/real-crystal-drape-aisle.jpg';
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
